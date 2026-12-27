@@ -1,574 +1,514 @@
 {
   "schema_version": 2,
-  "discipline": "control-opt",
-  "sources_sha256": "77374aa9b363cfc8a1bde713037e380286258da3711f272bd82099dac1456e44",
+  "discipline": "stat-ml",
+  "sources_sha256": "9da1ae5822c278d106ab3ae023ae23089166462b94961fb7b58b894356381f92",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
     "axiom_reports": 535,
-    "specification_definitions": 31,
+    "specification_definitions": 25,
     "compared_theorems": 10,
     "supporting": 525,
-    "note": "Verify.lean requests 535 distinct theorem axiom reports, including 10 compared theorems and 525 supporting results. The comparator also checks 31 definition entries, comprising 25 named definitions and six generated proof entries. The wider trusted definition surface has 93 entries. Helpers and definitions need not have individual axiom reports."
+    "note": "Verify.lean queries #print axioms for 535 theorems (10 compared theorems from Challenge.lean, 62 Sanity.lean tests and nonvacuity witnesses, and 463 supporting library theorems); the 72 non-proof custom definitions (25 specification definitions in Challenge.lean/Defs.lean and 47 internal or sanity helper definitions) are checked structurally and via comparator/kernel verification rather than standalone #print axioms queries."
   },
   "claims": [
     {
       "id": "C1",
-      "claim_id": "C1",
       "is_main": true,
-      "informal_statement": "\"From tiny starts, the fastest conceivable time is attained exactly when the reciprocals 1/p_l sum to 1/2, or every p_l is infinite, or the target's nonzero singular values are all equal.\" and \"At sum 1/2, an open set of unaligned starts follows the straight path to the target.\"\n\n- Also quoted from part 1: \"For all exponents p_1,...,p_L in (1,infinity], R >= 1.\"\n- Also quoted from part 2: \"R = 1 if and only if at least one of the following holds: S = 1/2; all nonzero singular values of M are equal; S = 0 (every p_l = infinity). In every other case R > 1.\"\n- Also quoted from part 3: \"The set of these starts is nonempty and contains a nonempty open set of tuples.\"\n- Conditions: the standard conditions. The statements on the straight line are for `S=1/2`.\n- Lean theorem: `speed_limit_classification`.\n- The theorem has three parts: `R>=1`; the equivalence for `R=1`; and for `S=1/2` the convergence to the straight line from every start with `J(Wbar)>theta_M`, together with a nonempty open set of tuples that consists of such starts. `R>1` in every other case follows from the first two parts.\n- \"Unaligned\" means that nothing is assumed about the singular vectors of the start. The condition is `J(Wbar)>theta_M`.",
+      "informal_statement": "\"From tiny starts, the fastest conceivable time is attained exactly when the reciprocals 1/p_l sum to 1/2, or every p_l is infinite, or the target's nonzero singular values are all equal.\" and \"At sum 1/2, an open set of unaligned starts follows the straight path to the target.\"",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_classification",
       "lean_statement_sha256": "1604e43d51b48675f039e73194c7076d828dd5ac68ba5e7ab63baf9f7d519877",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The conjunction gives the lower bound, equivalence and half-sum line convergence with a nonempty ambient open subset. Strict loss outside the three cases follows by order.",
-      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_limit_classification_nonvacuous"
+      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_limit_classification_nonvacuous",
+      "justification": "Under the standard conditions (L >= 2, M != 0, hidden widths h_k >= M.rank for 0 < k < L, and 1 < p_l <= infinity), speed_limit_classification proves: (1) 1 <= speedRatio p M; (2) speedRatio p M = 1 iff recipSum p = 1 / 2, or all nonzero singular values of M are equal, or every p l = top (so speedRatio p M > 1 in every other case); and (3) when recipSum p = 1 / 2, every UnitStart Wbar with threshold M < align p M Wbar satisfies FollowsLine p M Wbar, and there is a nonempty open set O of Layers h contained in these starts. No external cited theorem is assumed as a premise."
     },
     {
       "id": "C2",
-      "claim_id": "C2",
       "is_main": false,
-      "informal_statement": "\"R = lim_{delta->0} liminf_{eps->0} tau(eps,delta)/T_*.\"\n\n- Conditions: none. The theorem holds for every `M` and all exponents.\n- Lean theorem: `speed_ratio_is_limit`.",
+      "informal_statement": "\"R = lim_{delta->0} liminf_{eps->0} tau(eps,delta)/T_*.\"",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_ratio_is_limit",
       "lean_statement_sha256": "496201523ada14c98e57d833ab1ac0baa866160184eb6beaaf793c2c9acab0dc",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "inapplicable",
-      "justification": "The normalized inner lower limit tends to the defined ratio as the tolerance approaches zero from above. Both filters are right-sided and the codomain includes infinity."
+      "justification": "Unconditionally for all L, h, p, and M, speed_ratio_is_limit proves Filter.Tendsto (as delta -> 0+) of liminf_{eps -> 0+} (arrivalTime p M eps delta / ENNReal.ofReal (speedLimit p M)) to speedRatio p M in ENNReal, matching C2 verbatim. Witness coverage is inapplicable because the theorem has no propositional hypotheses. No external cited theorem is assumed as a premise."
     },
     {
       "id": "C3",
-      "claim_id": "C3",
       "is_main": false,
-      "informal_statement": "\"the fastest conceivable time\"\n\n- Conditions: the standard conditions. The paths are absolutely continuous, start with `||W_l(0)||_{p_l}<=eps`, and every layer moves with speed at most one in its own norm. They need not solve the flow.\n- Lean theorem: `speed_limit`.\n- The theorem says that `||P(W(t))||_{1/S} <= (eps+t)^L` along such paths, and that for `0<=eps<=T_*` the least time at which such a path can be at `M` is exactly `T_*-eps`.",
+      "informal_statement": "The theorem says that `||P(W(t))||_{1/S} <= (eps+t)^L` along such paths, and that for `0<=eps<=T_*` the least time at which such a path can be at `M` is exactly `T_*-eps`.",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit",
       "lean_statement_sha256": "80413dc31a7405a15df52e26ef095344139fe31f1bf2eef854e995d190b4e3ec",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The path bound uses absolute continuity and a speed inequality. IsLeast gives both attainment and minimality for every ε in the closed interval.",
-      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_limit_nonvacuous"
+      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_limit_nonvacuous",
+      "justification": "Under the standard conditions, speed_limit proves both parts: (1) for every path W satisfying IsPath W, HasUnitSpeed p W, and schatten (p l) (Matrix.of (W 0 l)) <= eps for all l, schatten (recipSum p)⁻¹ (net (W t)) <= (eps + t) ^ L for all t >= 0 (without requiring W to solve Flow); and (2) for every eps in [0, speedLimit p M], speedLimit p M - eps is the least element (IsLeast) of the set of times T >= 0 achievable by such a path with net (W T) = M. No external cited theorem is assumed as a premise."
     },
     {
       "id": "C4",
-      "claim_id": "C4",
       "is_main": false,
-      "informal_statement": "\"S = 1/2; all nonzero singular values of M are equal; S = 0 (every p_l = infinity).\"\n\n- Conditions: the standard conditions, one of these three cases, and `eps>=0` with `eps^L<s_r`, that is, `0 <= eps < s_r^{1/L}`.\n- Lean theorem: `speed_limit_attained`.\n- The theorem gives a start and a solution from `eps` times it that is exactly at `M` at the time `T_*-eps`. It is stronger than `R<=1`.",
+      "informal_statement": "The theorem gives a start and a solution from `eps` times it that is exactly at `M` at the time `T_*-eps`. It is stronger than `R<=1`.",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_attained",
       "lean_statement_sha256": "9ff6cec446517ef5b9f07667ebc199e5ad550d0a4ffce9b6bd9a0356b4ecaedd",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The equality cases and strict bound on ε^L give a unit start and a flow hitting M exactly at the nonnegative time T_* − ε, including ε = 0.",
-      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_limit_attained_nonvacuous"
+      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_limit_attained_nonvacuous",
+      "justification": "Under the standard conditions, one of the three regimes (recipSum p = 1 / 2, all nonzero singular values of M equal, or every p l = top), and 0 <= eps with eps ^ L < sval M (M.rank - 1), speed_limit_attained constructs Wbar with UnitStart p Wbar and a trajectory W with Flow p M W and W 0 = eps • Wbar such that 0 <= speedLimit p M - eps and net (W (speedLimit p M - eps)) = M. No external cited theorem is assumed as a premise."
     },
     {
       "id": "C5",
-      "claim_id": "C5",
       "is_main": true,
-      "informal_statement": "\"The convergence in 3 is uniform over all starts with J(Wbar) >= theta_M + eta and all solutions from them:\"\n\n- Conditions: the standard conditions, `S=1/2` and `eta>0`.\n- Lean theorem: `straight_line_uniform`.\n- The number `eps_0` in the theorem is chosen before the start, so it does not depend on the norms of the layers or on their ratios.",
+      "informal_statement": "\"The convergence in 3 is uniform over all starts with J(Wbar) >= theta_M + eta and all solutions from them:\"",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.straight_line_uniform",
       "lean_statement_sha256": "a9fb715a6eb469a1224907aea83df36f5b167c52ee60aaba48c35732a0eae5a3",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The positive cutoff precedes all starts, solutions and nonnegative times. The alignment margin permits equality and imposes no layer norm ratio.",
-      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.straight_line_uniform_nonvacuous"
+      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.straight_line_uniform_nonvacuous",
+      "justification": "Under the standard conditions, recipSum p = 1 / 2, and eta > 0, straight_line_uniform proves that for every gamma > 0 there exists eps0 > 0 (chosen before Wbar, W, and t, hence independent of individual layer norms and their ratios) such that for every eps in (0, eps0), every UnitStart Wbar with threshold M + eta <= align p M Wbar, every W with Flow p M W and W 0 = eps • Wbar, and every t >= 0, lineDist M W t <= gamma. No external cited theorem is assumed as a premise."
     },
     {
       "id": "C6",
-      "claim_id": "C6",
       "is_main": true,
-      "informal_statement": "\"There is a start Wbar with J(Wbar) = theta_M exactly and, for each eps in (0, theta_M^{1/L}), a solution W^eps with ||P^eps(t) - M||_F >= s_r for all t >= 0.\"\n\n- Also quoted from part 5: \"Hence \">\" in 3 cannot be replaced by \">=\".\"\n- Conditions: the standard conditions, `S=1/2` and `r>=2`.\n- Lean theorem: `threshold_is_optimal`.\n- The last sentence is the part `¬ FollowsLine p M Wbar` of the theorem.",
+      "informal_statement": "\"There is a start Wbar with J(Wbar) = theta_M exactly and, for each eps in (0, theta_M^{1/L}), a solution W^eps with ||P^eps(t) - M||_F >= s_r for all t >= 0.\"",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_is_optimal",
       "lean_statement_sha256": "d3bc6f64a5f02ace82c4af8f165c949a5f848c2d8735788336cedf29a338ebc1",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "Rank at least two implies a nonzero target. One boundary start works for the whole open ε interval with a possibly different flow for each ε. Failure of FollowsLine is explicit.",
-      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.threshold_is_optimal_nonvacuous"
+      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.threshold_is_optimal_nonvacuous",
+      "justification": "Under the standard conditions with 2 <= M.rank and recipSum p = 1 / 2, threshold_is_optimal produces Wbar satisfying UnitStart p Wbar and align p M Wbar = threshold M such that for every eps in (0, threshold M ^ (1 / L)) there exists W with Flow p M W, W 0 = eps • Wbar, and sval M (M.rank - 1) <= schatten 2 (net (W t) - M) for all t >= 0, and also proves ¬ FollowsLine p M Wbar (confirming strict '>' cannot be weakened to '>='). No external cited theorem is assumed as a premise."
     },
     {
       "id": "C7",
-      "claim_id": "C7",
       "is_main": false,
-      "informal_statement": "\"The solution is W^eps_l(t) = min(eps + t, theta_M^{1/L}) Wbar_l.\"\n\n- Also quoted from the same section: \"Its product tends to sum_{i<=r-1} s_i u_i v_i^T and never contains the mode u_r v_r^T.\"\n- Conditions: `L>=2`, `M = U diag(s) V^T` with `r>=2` positive singular values in descending order, orthonormal vectors `f^l_1,...,f^l_r` in every width `h_l` with `f^0_i=v_i` and `f^L_i=u_i`, `1<p_l<=infinity`, `S=1/2`, and `0<eps<theta_M^{1/L}`. The start is `Wbar_l = sum_{i<=r-1} (s_i/theta_M)^{2/p_l} f^l_i (f^{l-1}_i)^T`, written `stallStart p (threshold M) s Q`.\n- Lean theorem: `stalling_solution`.\n- The theorem states that every layer of `Wbar` has norm `1`, that `J(Wbar)=theta_M`, that the curve is a solution, and that its product is `(min(eps+t,theta_M^{1/L})^L/theta_M) sum_{i<=r-1} s_i u_i v_i^T` for every `t>=0`. So the product equals `sum_{i<=r-1} s_i u_i v_i^T` from the time `theta_M^{1/L}-eps` on.",
+      "informal_statement": "\"The solution is W^eps_l(t) = min(eps + t, theta_M^{1/L}) Wbar_l.\"",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.stalling_solution",
       "lean_statement_sha256": "ad5170f0ccaad260c98c48036b5522695c7da81001ab99608e25651c955a7025",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "For any supplied compact decomposition and frame the norms and alignment are exact. The clip starts at ε and becomes constant. The product formula deletes the last indexed coefficient even at a repeated singular value.",
-      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.stalling_solution_nonvacuous"
+      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.stalling_solution_nonvacuous",
+      "justification": "For L >= 2, r >= 2, IsCompactSVD M U s V, IsAlignedFrame U V Q, 1 < p l, and recipSum p = 1 / 2, stalling_solution proves that Wbar = stallStart p (threshold M) s Q has schatten (p l) norm equal to 1 in every layer and align p M Wbar = threshold M, that for every eps in (0, threshold M ^ (1 / L)) the curve t |-> min (eps + t) (threshold M ^ (1 / L)) • Wbar satisfies Flow p M, and that its product equals (min (eps + t) (threshold M ^ (1 / L)) ^ L / threshold M) • (U * Matrix.diagonal (truncated s) * Vᵀ) for all t >= 0 (hence stalling at the rank-(r - 1) truncation without mode u_r v_r^T). No external cited theorem is assumed as a premise."
     },
     {
       "id": "C8",
-      "claim_id": "C8",
       "is_main": false,
-      "informal_statement": "\"by steepest descent on the square loss\"\n\n- Conditions: none. The theorem holds for all widths, all weights, every `M` and every direction `X`.\n- Lean theorem: `loss_derivative`.\n- The derivative of `(1/2)||M-P(W)||_F^2`, when only layer `l` moves and its velocity is `X`, is `-<G_l,X>`.",
+      "informal_statement": "The derivative of `(1/2)||M-P(W)||_F^2`, when only layer `l` moves and its velocity is `X`, is `-<G_l,X>`.",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss_derivative",
       "lean_statement_sha256": "8b6c6e1b004651abf00b92f028f84bcbe9fbfa1283bc2381ab651d2dd72c63d0",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The single-layer affine perturbation has derivative at zero equal to the negative residual pairing for arbitrary weights and direction.",
-      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.loss_derivative_nonvacuous"
+      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.loss_derivative_nonvacuous",
+      "justification": "Unconditionally for all L, h, M, W, l, and X, loss_derivative proves HasDerivAt (fun tau => loss M (Function.update W l (W l + tau • X))) (-layerPairing (M - net W) W l X) 0, matching C8 exactly since layerPairing (M - net W) W l X = <G_l, X>. No external cited theorem is assumed as a premise."
     },
     {
       "id": "C9",
-      "claim_id": "C9",
       "is_main": false,
-      "informal_statement": "\"Solutions exist for every start\"\n\n- Conditions: `L>=2` and `1<p_l<=infinity` for every layer. The widths and `M` are arbitrary.\n- Lean theorem: `solutions_exist`.\n- The theorem gives a solution on `[0,infinity)` from all weights, not only from those of norm at most one.",
+      "informal_statement": "\"Solutions exist for every start\"",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_exist",
       "lean_statement_sha256": "e74054ffc569c2f9825b4f462bcbaf495912fbf05034c960b2218f4794b278f9",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The existence quantifier covers the entire forward half-line for each initial tuple, without target rank or width bounds.",
-      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.solutions_exist_nonvacuous"
+      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.solutions_exist_nonvacuous",
+      "justification": "For every L >= 2, arbitrary widths h, arbitrary target M, exponents satisfying 1 < p l for all l, and every initial weight tuple W0 : Layers h (not restricted to UnitStart), solutions_exist proves existence of a curve W : R -> Layers h with Flow p M W and W 0 = W0. No external cited theorem is assumed as a premise."
     },
     {
       "id": "C10",
-      "claim_id": "C10",
       "is_main": false,
-      "informal_statement": "\"and need not be unique.\"\n\n- Conditions: the standard conditions and `S=1/2`.\n- Lean theorem: `solutions_not_unique`.\n- The theorem gives two different solutions from zero weights: one stays at zero, and one is at `M` at the time `T_*`.",
+      "informal_statement": "The theorem gives two different solutions from zero weights: one stays at zero, and one is at `M` at the time `T_*`.",
       "lean_theorem": "SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_not_unique",
       "lean_statement_sha256": "d54ff58936df6b11316c541353398287498e2c30f87e3fb724138cccb68e8ffe",
       "fidelity": "exact",
       "counts_as_lean": true,
       "witness_coverage": "required",
-      "justification": "The stationary zero flow and a flow reaching a nonzero target at the speed limit have identical initial weights and distinct products at that time.",
-      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.solutions_not_unique_nonvacuous"
-    }
-  ],
-  "domain_model_checks": [
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.frob",
-      "discipline": "control-opt",
-      "canonical_reference": "Boyd and Vandenberghe, Convex Optimization, Cambridge University Press, Appendix A on inner products. In this work, Setting, matrix inner product (frob).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Computes the trace of AᵀB for real matrices of the same shape."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.sval",
-      "discipline": "control-opt",
-      "canonical_reference": "Horn and Johnson, Matrix Analysis, Cambridge University Press, chapter 7. In this work, Setting, singular values (sval).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Returns the Euclidean linear map’s singular value at natural index i, in decreasing order with multiplicities and zeros beyond the rank. Indexing starts at zero."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.schatten",
-      "discipline": "control-opt",
-      "canonical_reference": "Bhatia, Matrix Analysis, Springer, chapter IV on unitarily invariant norms and Shang, Liu, Cheng, Unified Scalable Equivalent Formulations for Schatten Quasi-Norms, arXiv:1606.00668. In this work, Setting, matrix norms (schatten).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "At infinity the value is the singular value at index 0. Otherwise it raises the sum of the p-th powers over the column count to the real reciprocal power. At p = 0 real division gives exponent zero and the result is 1 even for an empty sum."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsCompactSVD",
-      "discipline": "control-opt",
-      "canonical_reference": "Golub and Van Loan, Matrix Computations, Johns Hopkins University Press, §2.4. In this work, Explicit data for part 5, singular value decomposition (IsCompactSVD).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Requires both column Gram matrices to be identities, the diagonal entries to be positive and nonincreasing, and M to equal U diag(s) Vᵀ. Equal entries are allowed."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.Layers",
-      "discipline": "control-opt",
-      "canonical_reference": "Moshtaghifar, Garrod, Schmidt, Thrampoulidis, Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks, OPT 2026 workshop, paper 126. In this work, Setting, weights and widths (Layers).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "A tuple assigns each l in Fin L a real array with h(l+1) rows and h(l) columns. The widths are natural numbers."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.net",
-      "discipline": "control-opt",
-      "canonical_reference": "Moshtaghifar, Garrod, Schmidt, Thrampoulidis, Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks, OPT 2026 workshop, paper 126. In this work, Setting, product P (net).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Starts with the identity on the input and multiplies each successive layer on the left. An empty tuple returns the identity."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss",
-      "discipline": "control-opt",
-      "canonical_reference": "Boyd and Vandenberghe, Convex Optimization, Cambridge University Press, §6.1 on norm approximation and least squares, and Moshtaghifar, Garrod, Schmidt, Thrampoulidis, Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks, OPT 2026 workshop, paper 126. In this work, Summary, square loss and Setting, residual (loss).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Computes half the square of the Schatten 2 size of M minus the layer product."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Setting, layer gradient and Flow (layerPairing).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Pairs R with the product obtained by replacing layer l of W by X. The residual argument R is arbitrary."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsSteepest",
-      "discipline": "control-opt",
-      "canonical_reference": "Boyd and Vandenberghe, Convex Optimization, Cambridge University Press, §9.4 on steepest descent and Leplat, Mayorga, Hildebrand, Gasnikov, Norm-Constrained Flows and Sign-Based Optimization: Theory and Algorithms, arXiv:2508.18510, Proposition 3.1 and Theorem 3.1. In this work, Setting, Flow (IsSteepest).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Requires X to have Schatten size at most one and its pairing to dominate that of every feasible Y of the same shape. Ties are allowed."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath",
-      "discipline": "control-opt",
-      "canonical_reference": "Folland, Real Analysis: Modern Techniques and Their Applications, Wiley, §3.5 on functions of bounded variation and absolute continuity. In this work, Setting, Flow (IsPath).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Requires absolute continuity of W on [0,T] for every real T ≥ 0. It imposes no condition on negative times."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.velocity",
-      "discipline": "control-opt",
-      "canonical_reference": "Rudin, Principles of Mathematical Analysis, McGraw-Hill, chapter 5 on differentiation. In this work, Setting, Flow, layer derivatives (velocity).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Takes the ordinary derivative of each real entry at t. A missing derivative gives zero for that entry."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.HasUnitSpeed",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Speed limit, admissible path speeds (HasUnitSpeed).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "For Lebesgue-almost every t ≥ 0 each layer velocity has Schatten size at most one. The predicate itself contains no absolute continuity condition."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.Flow",
-      "discipline": "control-opt",
-      "canonical_reference": "Leplat, Mayorga, Hildebrand, Gasnikov, Norm-Constrained Flows and Sign-Based Optimization: Theory and Algorithms, arXiv:2508.18510, Proposition 3.1 and Theorem 3.1. In this work, Setting, Flow (Flow).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Requires a path and, for almost every nonnegative time, a steepest velocity in every layer for the residual M minus the current product."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Setting, exponent sum S (recipSum).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Sums extended nonnegative reciprocals over the layers. Infinity contributes zero and zero contributes infinity. The empty sum is zero."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Setting, Starts (UnitStart).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Imposes a closed unit bound on the Schatten size of each layer of the supplied tuple."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Setting, Speed ratio, definition of T_* (speedLimit).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Raises the Schatten size of M at the inverse reciprocal sum to the real power 1/L. A zero sum selects infinity and L = 0 gives exponent zero."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Setting, Speed ratio, definition of τ (arrivalTime).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Takes the extended infimum of nonnegative times meeting the inclusive relative error bound over unit starts and flows initialized at ε times the start. Both ε and δ are real arguments. Empty families contribute infinity."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedRatio",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Setting, Speed ratio, definition of R (speedRatio).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Takes the lower limit as ε approaches zero from above of arrival time divided by the extended nonnegative embedding of the speed limit, then the lower limit as δ approaches zero from above. Division by zero gives zero for zero numerator and infinity otherwise."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.lineDist",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Theorem, part 3, distance to the line (lineDist).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Measures the Schatten 2 size of the product minus M scaled by min(1,t^L/‖M‖₂). The real quotient is zero for a zero divisor. The time argument is unrestricted."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.FollowsLine",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Theorem, part 3, convergence from a fixed start (FollowsLine).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "For every positive tolerance there is a positive cutoff such that every smaller positive ε, every flow from ε times the supplied tuple and every t ≥ 0 meet the distance bound. The predicate does not require a unit start or assert existence of flows."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.align",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Setting, Alignment functional J (align).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Divides the pairing of M and the layer product by the product of layer sizes. Real division gives zero when the denominator is zero."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Setting, Alignment functional, threshold θ_M (threshold).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Takes the real square root of the squared Schatten 2 size minus the squared singular value at index rank minus one. Natural subtraction yields index zero at rank zero. Real square root returns zero for a negative argument."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.diagLayers",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Explicit data for part 5, layer expansion (diagLayers).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Forms layer l as Q at l+1 times the diagonal matrix of w at l times the transpose of Q at l. There is no orthogonality condition in the construction."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsAlignedFrame",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Explicit data for part 5, orthonormal vectors (IsAlignedFrame).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Requires each Q to have identity column Gram matrix and fixes its initial and final matrices to V and U respectively."
-    },
-    {
-      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart",
-      "discipline": "control-opt",
-      "canonical_reference": "Defined by this work. In this work, Explicit data for part 5, starting weights (stallStart).",
-      "restrictions": [],
-      "stated_in": [
-        "definition"
-      ],
-      "fidelity": "exact",
-      "notes": "Sets the last indexed coefficient to zero. For each other index it raises sᵢ/θ to twice the real conversion of the extended reciprocal of the layer exponent, then forms diagonal layers. A zero θ gives quotient zero. Both zero and infinity as layer exponents give power zero."
+      "nonvacuous_witness": "SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.solutions_not_unique_nonvacuous",
+      "justification": "Under the standard conditions and recipSum p = 1 / 2, solutions_not_unique proves that both the constant zero path fun _ => 0 and a curve W with W 0 = 0 and net (W (speedLimit p M)) = M satisfy Flow p M; since M != 0 and L >= 2, net 0 = 0 != M so the two solutions are distinct. No external cited theorem is assumed as a premise."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.Flow",
       "kind": "nat_truncating_sub",
-      "justification": "Subtracting the network product from the target gives a real matrix with signed entries. The operation has no natural truncation."
+      "justification": "Static false positive: M - net (W t) is subtraction of real matrices, not natural-number subtraction."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.align",
       "kind": "division_operator",
-      "justification": "Real division returns zero for a vanishing denominator. A strict excess over the nonnegative threshold excludes this, as does equality to a positive threshold at rank at least two."
+      "justification": "Real division by prod l, schatten (p l) (Matrix.of (W l)) returns 0 when any layer vanishes. Because threshold M >= 0, strict inequalities threshold M < align p M Wbar and threshold M + eta <= align p M Wbar (eta > 0), as well as align p M Wbar = threshold M when 2 <= M.rank (where threshold M > 0), force all layers nonzero, so zero-division never produces a spurious positive alignment."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime",
       "kind": "junk_value_api",
-      "justification": "Each nested infimum lies in the complete lattice of extended nonnegative reals. An empty set of choices contributes infinity, consistent with no arrival."
+      "justification": "The infimum iInf in ENNReal returns top (infinity) when the feasible set of arrival times is empty, which is the intended extended-real convention when no solution enters the delta-ball."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime",
       "kind": "nat_truncating_sub",
-      "justification": "The residual is a difference of real matrices. No natural subtraction occurs in the error test."
+      "justification": "Static false positive: M - net (W t) is real matrix subtraction, not natural-number subtraction."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.lineDist",
       "kind": "division_operator",
-      "justification": "The quotient is real and total at a zero target. In the convergence results a nonzero target or a rank bound makes its Frobenius size positive."
+      "justification": "Real division t ^ L / schatten 2 M occurs only under M != 0 in all theorems referencing lineDist (speed_limit_classification, straight_line_uniform, threshold_is_optimal), where schatten 2 M > 0."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.lineDist",
       "kind": "nat_truncating_sub",
-      "justification": "The displacement subtracts a real scalar multiple of a matrix from a real matrix. There is no truncated index."
+      "justification": "Static false positive: net (W t) - min 1 (t ^ L / schatten 2 M) • M is real matrix subtraction, not natural-number subtraction."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss",
       "kind": "division_operator",
-      "justification": "The fixed real divisor 2 is positive and gives the half-square normalization."
+      "justification": "Division by the nonzero real constant 2; never divides by zero."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss",
       "kind": "nat_truncating_sub",
-      "justification": "Both terms of the residual are real matrices so either sign is retained."
+      "justification": "Static false positive: M - net W is real matrix subtraction, not natural-number subtraction."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss_derivative",
       "kind": "nat_truncating_sub",
-      "justification": "The residual subtraction is over real matrices and the leading minus negates a real pairing. Neither operation truncates."
+      "justification": "Static false positive: M - net W is real matrix subtraction, not natural-number subtraction."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum",
       "kind": "division_operator",
-      "justification": "Extended nonnegative inversion sends infinity to zero and zero to infinity. Under the layer bounds every summand is finite and recipSum_eq_zero characterizes the all-infinite case."
+      "justification": "ENNReal inversion (p l)⁻¹ satisfies top⁻¹ = 0, matching 1 / infinity = 0. Whenever 1 < p l is assumed, p l != 0, so no 0⁻¹ = top blow-up occurs."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.schatten",
       "kind": "division_operator",
-      "justification": "For finite positive p the real reciprocal has a positive divisor. At zero the reciprocal is zero and the resulting power is 1, outside the positive-exponent norm interpretation."
+      "justification": "Real division 1 / p.toReal appears in the else branch (p != top). Every theorem evaluating schatten on layer exponents or (recipSum p)⁻¹ assumes 1 < p l (hence finite p.toReal > 0 in the else branch); the p = top branch bypasses division."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.schatten",
       "kind": "junk_value_api",
-      "justification": "The infinity branch takes the largest singular value directly. Conversion to real occurs in the finite branch, preserving every finite value including zero."
+      "justification": "ENNReal.toReal is guarded by `if p = top then sval A 0 else ...`, so top.toReal = 0 is never reached; under 1 < p l (or nonzero finite (recipSum p)⁻¹), p.toReal is exact and positive."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_not_unique",
       "kind": "division_operator",
-      "justification": "The half-sum hypothesis divides by 2 in the extended nonnegative reals. It selects product exponent 2 and the target is nonzero."
+      "justification": "Constant fraction 1 / 2 in ENNReal; divisor 2 is nonzero."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit",
       "kind": "division_operator",
-      "justification": "The extended reciprocal of a zero sum is infinity, choosing the operator norm. The root uses real division with L at least two in the speed claims. At L = 0 it gives exponent zero for the unrestricted limit identity."
+      "justification": "ENNReal inversion (recipSum p)⁻¹ maps 0⁻¹ = top (matching 1 / S = infinity when S = 0), and real division 1 / (L : R) is guarded by 2 <= L in every theorem using speedLimit's value."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedRatio",
       "kind": "division_operator",
-      "justification": "speedLimit_pos gives a finite positive real denominator for the classification. In general the embedded zero divisor sends zero to zero and a positive arrival time to infinity under extended division."
+      "justification": "Division by ENNReal.ofReal (speedLimit p M) in ENNReal. Under 2 <= L, M != 0, and 1 < p l (as in speed_limit_classification), speedLimit p M > 0 so the denominator is strictly positive and finite."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit",
       "kind": "division_operator",
-      "justification": "The inverse sum is taken in the extended nonnegative reals, so a zero sum includes the operator norm case. Each layer exponent exceeds one, excluding an infinite sum."
+      "justification": "ENNReal inversion (recipSum p)⁻¹ gives 1 / S (with 0⁻¹ = top when S = 0); under 1 < p l, recipSum p != top so (recipSum p)⁻¹ != 0."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit",
       "kind": "nat_truncating_sub",
-      "justification": "The proposed minimum subtracts ε from a real time. Its nonnegativity follows from ε in the closed interval up to that time."
+      "justification": "Static false positive: speedLimit p M - eps is real subtraction, not natural-number subtraction."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_attained",
       "kind": "division_operator",
-      "justification": "The equality alternative uses the exact extended nonnegative value 1/2. Depth is at least two and the target gives a positive speed limit."
+      "justification": "Constant fraction 1 / 2 in ENNReal; divisor 2 is nonzero."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_attained",
       "kind": "nat_truncating_sub",
-      "justification": "The nonzero target gives positive rank. Subtracting one from rank selects the last positive singular value, including index zero for rank one. Time subtraction is real."
+      "justification": "Genuine Nat subtraction M.rank - 1, guarded by hypothesis hM : M != 0 which implies 1 <= M.rank; thus M.rank - 1 does not underflow and selects the smallest nonzero singular value s_r (0-indexed)."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_classification",
       "kind": "division_operator",
-      "justification": "The reciprocal sum and 1/2 both lie in the extended nonnegative reals. The exact half is distinct from the all-infinite case, where the sum is zero."
+      "justification": "Constant fraction 1 / 2 in ENNReal; divisor 2 is nonzero."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_ratio_is_limit",
       "kind": "division_operator",
-      "justification": "No division cancellation is necessary. Antitonicity in δ survives multiplication by the fixed extended reciprocal even when the speed limit vanishes, with zero times infinity equal to zero."
+      "justification": "Division by ENNReal.ofReal (speedLimit p M) in ENNReal matches speedRatio; the theorem proves convergence of the outer delta -> 0+ limit unconditionally by antitonicity in delta, even in degenerate zero-denominator cases."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart",
       "kind": "division_operator",
-      "justification": "Real division by zero would return zero. In stalling_solution the supplied compact decomposition and rank bound make θ positive by threshold_sq. Extended inversion gives reciprocal zero at infinity."
+      "justification": "Real division s i / theta and ENNReal inversion (p l)⁻¹. In stalling_solution, 2 <= r and IsCompactSVD M U s V imply theta = threshold M > 0, and 1 < p l implies (p l)⁻¹ < 1."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart",
       "kind": "junk_value_api",
-      "justification": "The conversion follows inversion. It gives zero for an infinite exponent and also for the infinite reciprocal at exponent zero. The latter input is excluded in stalling_solution. The last coefficient is set to zero separately."
+      "justification": "ENNReal.toReal is applied to (p l)⁻¹; under 1 < p l, (p l)⁻¹ is finite (strictly below 1, and equals 0 when p l = top), so top.toReal = 0 is never triggered."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.stalling_solution",
       "kind": "division_operator",
-      "justification": "The sum condition is an exact extended half, 1/L is real with L at least two, and threshold_sq gives a positive real divisor in the product formula for the supplied decomposition."
+      "justification": "Divisions are constant 1 / 2 in ENNReal, 1 / (L : R) guarded by 2 <= L, and division by threshold M guarded by 2 <= r and IsCompactSVD M U s V (which imply threshold M > 0)."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.straight_line_uniform",
       "kind": "division_operator",
-      "justification": "The half-sum equality is in the extended nonnegative reals with nonzero divisor 2. The distance uses a nonzero target."
+      "justification": "Constant fraction 1 / 2 in ENNReal; divisor 2 is nonzero."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold",
       "kind": "junk_value_api",
-      "justification": "The real square root returns zero on negative arguments. The sum of squared singular values includes the subtracted square for positive rank, with equality at rank one. At rank zero both terms vanish."
+      "justification": "Real.sqrt is applied to schatten 2 M ^ 2 - sval M (M.rank - 1) ^ 2, which is always nonnegative because schatten 2 M ^ 2 equals the sum of squares of all singular values of M."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold",
       "kind": "nat_truncating_sub",
-      "justification": "Rank minus one truncates to zero for a zero matrix, whose singular values vanish. For positive rank this is the final positive index. Subtraction of squares is real."
+      "justification": "Genuine Nat subtraction M.rank - 1, guarded by M != 0 (so 1 <= M.rank) in speed_limit_classification and straight_line_uniform, and by 2 <= M.rank (or 2 <= r with IsCompactSVD) in threshold_is_optimal and stalling_solution; never underflows in any theorem."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_is_optimal",
       "kind": "division_operator",
-      "justification": "The half is exact in extended nonnegative arithmetic. The root exponent uses real 1/L with L at least two. Rank at least two gives a positive threshold and a nonempty ε interval."
+      "justification": "Divisions are constant 1 / 2 in ENNReal and 1 / (L : R) guarded by 2 <= L."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_is_optimal",
       "kind": "nat_truncating_sub",
-      "justification": "The explicit rank bound prevents truncation in rank minus one and selects the smallest positive singular value. The residual is a real matrix difference."
+      "justification": "Genuine Nat subtraction M.rank - 1, guarded by hr : 2 <= M.rank; never underflows and accurately indexes the smallest nonzero singular value s_r."
     },
     {
       "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.velocity",
       "kind": "junk_value_api",
-      "justification": "The entrywise derivative defaults to zero where absent. IsPath.ae_hasDerivAt provides genuine derivatives almost everywhere on the forward half-line for the paths in the flow and speed claims."
+      "justification": "Mathlib's deriv defaults to 0 at non-differentiable points; in Flow and speed_limit, velocity is paired with IsPath W (local absolute continuity on [0, infinity)), which guarantees entrywise differentiability Lebesgue-a.e. on [0, infinity)."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.FollowsLine",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Theorem section, Part 3).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Asserts that for every real eta > 0 there exists eps0 > 0 such that for all eps in Ioo 0 eps0, all curves W : R -> Layers h satisfying Flow p M W and W 0 = eps • Wbar, and all t >= 0, lineDist M W t <= eta. The definition itself assumes nothing about L, h, p, M, or Wbar (if no Flow from eps • Wbar exists, the inner universal quantifier holds vacuously; solutions_exist establishes existence under 2 <= L and 1 < p l)."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.lineDist",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Theorem section, Parts 3 and 4).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes schatten 2 (net (W t) - min 1 (t ^ L / schatten 2 M) • M) for a matrix M, curve W : R -> Layers h, and real t. The definition itself assumes nothing about L, h, M, W, or t (when schatten 2 M = 0, Lean's real division by 0 returns 0); speed_limit_classification and straight_line_uniform assume M != 0 and evaluate lineDist at t >= 0."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.net",
+      "discipline": "stat-ml",
+      "canonical_reference": "Jacot, Ged, Şimşek, Hongler, Gabriel, Saddle-to-Saddle Dynamics in Deep Linear Networks: Small Initialization Training, Symmetry, and Sparsity (arXiv:2106.15933), and Moshtaghifar, Garrod, Schmidt, Thrampoulidis, Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks (OPT 2026 workshop, paper 126); stated in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the h (Fin.last L) by h 0 real matrix product of the layers in W : Layers h by Fin.induction starting from the identity matrix 1 and left-multiplying by Matrix.of (W l) for each l : Fin L (returning 1 when L = 0). The definition itself assumes nothing about L, h, or W."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.Layers",
+      "discipline": "stat-ml",
+      "canonical_reference": "Jacot, Ged, Şimşek, Hongler, Gabriel, Saddle-to-Saddle Dynamics in Deep Linear Networks: Small Initialization Training, Symmetry, and Sparsity (arXiv:2106.15933), and Moshtaghifar, Garrod, Schmidt, Thrampoulidis, Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks (OPT 2026 workshop, paper 126); stated in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Abbreviates the dependent function type (l : Fin L) -> Fin (h l.succ) -> Fin (h l.castSucc) -> R of L-layer real weight tuples with widths h : Fin (L + 1) -> Nat. The definition itself assumes no lower bound on L or on any h k; theorems such as speed_limit_classification assume 2 <= L and hidden widths at least M.rank."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.schatten",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bhatia, Matrix Analysis, Chapter IV (Schatten p-norms), and Shang, Liu, Cheng, Unified Scalable Equivalent Formulations for Schatten Quasi-Norms (arXiv:1606.00668, Theorem 5); stated in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Evaluates sval A 0 when p = top, and (sum_{i : Fin n} sval A i ^ p.toReal) ^ (1 / p.toReal) otherwise, for an exponent p : ENNReal and a real m by n matrix A. The definition itself assumes nothing about p, m, n, or A (at p = 0, Lean's real division 1 / 0 = 0 gives value 1 for every A); theorems such as speed_limit_classification, speed_limit, speed_limit_attained, straight_line_uniform, threshold_is_optimal, stalling_solution, solutions_exist, and solutions_not_unique assume 1 < p l for every layer."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.sval",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, Chapter 7 (singular values); stated in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Returns the 0-indexed i-th singular value (Matrix.toEuclideanLin A).singularValues i of a real m by n matrix A for any natural number i. The definition itself places no restrictions on m, n, A, or i."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.Flow",
+      "discipline": "stat-ml",
+      "canonical_reference": "Leplat, Mayorga, Hildebrand, Gasnikov, Norm-Constrained Flows and Sign-Based Optimization: Theory and Algorithms (arXiv:2508.18510, Proposition 3.1 and Theorem 3.1), and Bernstein, Newhouse, Old Optimizer, New Norm: An Anthology (arXiv:2409.20325, Proposition 7, p. 10); stated in the Setting section (Flow) of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Asserts that IsPath W holds and that for Lebesgue-almost every t >= 0 and every l : Fin L, IsSteepest (p l) (M - net (W t)) (W t) l (velocity W t l) holds. Values of W t for t < 0 are unconstrained, and the definition itself assumes nothing about L, h, p, or M; theorems such as speed_limit_classification and solutions_exist assume 2 <= L and 1 < p l."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.velocity",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, Chapter 7 (pointwise derivative); stated in the Setting section (Flow) of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the entrywise real derivative deriv (fun tau => W tau l i j) t of a curve W : R -> Layers h at time t. The definition itself assumes nothing about differentiability of W, L, h, or t: at any time t where an entry is not differentiable, Lean's deriv returns 0."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsSteepest",
+      "discipline": "stat-ml",
+      "canonical_reference": "Bernstein, Newhouse, Old Optimizer, New Norm: An Anthology (arXiv:2409.20325, Proposition 7, p. 10), and Leplat, Mayorga, Hildebrand, Gasnikov, Norm-Constrained Flows and Sign-Based Optimization: Theory and Algorithms (arXiv:2508.18510, Proposition 3.1 and Theorem 3.1); stated in the Setting section (Flow) of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Asserts that schatten p (Matrix.of X) <= 1 and that layerPairing R W l Y <= layerPairing R W l X for every Y with schatten p (Matrix.of Y) <= 1. The definition itself assumes nothing about L, h, p, R, W, l, or X (at p = 0, schatten 0 returns 1 for every matrix so the norm bound holds automatically); theorems such as speed_limit_classification and solutions_exist assume 1 < p l."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Setting section, expressing <G_l, X> as <R, P(W with layer l replaced by X)>).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes frob R (net (Function.update W l X)) for a real h (Fin.last L) by h 0 matrix R, weights W : Layers h, layer index l : Fin L, and array X : Fin (h l.succ) -> Fin (h l.castSucc) -> R. The definition itself assumes nothing about L, h, R, W, l, or X."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.frob",
+      "discipline": "stat-ml",
+      "canonical_reference": "Horn and Johnson, Matrix Analysis, Chapter 5 (Frobenius inner product); stated in the Setting section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes (Aᵀ * B).trace for two real m by n matrices A and B. The definition itself places no restrictions on m, n, A, or B."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath",
+      "discipline": "stat-ml",
+      "canonical_reference": "Rudin, Real and Complex Analysis, Chapter 7 (absolutely continuous functions on compact intervals); stated in the Setting section (Flow) of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Asserts that AbsolutelyContinuousOnInterval W 0 T holds for every real T >= 0. The definition itself places no constraint on W t for t < 0 and assumes nothing about L or h."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.align",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Setting section under Alignment functional, J(W)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes frob M (net W) / prod_{l : Fin L} schatten (p l) (Matrix.of (W l)). The definition itself assumes nothing about L, h, p, M, or W (when the denominator is 0, Lean's real division returns 0, and at L = 0 the empty product is 1); speed_limit_classification, straight_line_uniform, threshold_is_optimal, and stalling_solution assume 2 <= L and 1 < p l."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Setting section under Alignment functional, theta_M).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes Real.sqrt (schatten 2 M ^ 2 - sval M (M.rank - 1) ^ 2) for a real m by n matrix M, using truncated natural subtraction M.rank - 1 and Real.sqrt. The definition itself assumes nothing about m, n, or M (at M = 0, truncated subtraction gives 0 - 1 = 0 and threshold 0 = 0); speed_limit_classification and straight_line_uniform assume M != 0, and threshold_is_optimal assumes 2 <= M.rank."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Setting section under Starts).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Asserts that schatten (p l) (Matrix.of (Wbar l)) <= 1 for every l : Fin L. The definition itself assumes nothing about L, h, p, or Wbar (at L = 0 it holds vacuously, and if p l = 0 then schatten 0 evaluates to 1); theorems such as speed_limit_classification assume 2 <= L and 1 < p l."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Setting section, S = 1/p_1 + ... + 1/p_L with 1/infinity = 0).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the ENNReal sum over l : Fin L of (p l)⁻¹, where top⁻¹ = 0 and 0⁻¹ = top. The definition itself assumes nothing about L or p (at L = 0 the sum is 0, and if any p l = 0 then recipSum p = top); theorems such as speed_limit_classification assume 2 <= L and 1 < p l."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedRatio",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Setting section under Speed ratio, R).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes Filter.liminf as delta -> 0+ of Filter.liminf as eps -> 0+ of arrivalTime p M eps delta / ENNReal.ofReal (speedLimit p M) in ENNReal. The definition itself assumes nothing about L, h, p, or M (so ENNReal division by 0 occurs when speedLimit p M <= 0, giving 0 / 0 = 0 and a / 0 = top for a > 0); speed_limit_classification assumes 2 <= L, M != 0, and 1 < p l, and speed_ratio_is_limit proves the outer liminf is a limit."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Setting section under Speed ratio, T_* = ||M||_{1/S}^{1/L}).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes schatten (recipSum p)⁻¹ M ^ (1 / (L : R)), using ENNReal inversion (with 0⁻¹ = top and top⁻¹ = 0) and real division 1 / (L : R). The definition itself assumes nothing about L, p, m, n, or M (at L = 0, real division 1 / 0 = 0 gives value 1, and if some p l = 0 then recipSum p = top so schatten 0 M = 1); theorems such as speed_limit and speed_limit_classification assume 2 <= L, M != 0, and 1 < p l."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Setting section under Speed ratio, tau(eps, delta)).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes the ENNReal infimum iInf of (t : ENNReal) over all Wbar with UnitStart p Wbar, all W with Flow p M W and W 0 = eps • Wbar, and all t : NNReal with schatten 2 (M - net (W t)) <= delta * schatten 2 M. The definition itself assumes nothing about L, h, p, M, eps, or delta, and evaluates to top when no such Wbar, W, and t exist."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.HasUnitSpeed",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Summary and Setting sections, bounding each layer's speed in its Schatten p_l-norm by 1).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Asserts that for Lebesgue-almost every t >= 0 and every l : Fin L, schatten (p l) (Matrix.of (velocity W t l)) <= 1. The definition itself assumes nothing about L, h, p, or differentiability of W (at non-differentiable points velocity returns 0, and at p l = 0 schatten 0 returns 1); speed_limit pairs HasUnitSpeed with IsPath W and assumes 2 <= L and 1 < p l."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Explicit data for part 5 section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Calls diagLayers Q with weights equal to 0 when (i : Nat) + 1 = r and (s i / theta) ^ (2 * (p l)⁻¹.toReal) otherwise. The definition itself assumes nothing about L, h, r, p, theta, s, or Q (in Lean, real division by theta = 0 returns 0, and if p l = 0 then (0 : ENNReal)⁻¹.toReal = top.toReal = 0); stalling_solution assumes 2 <= L, 2 <= r, IsCompactSVD M U s V, IsAlignedFrame U V Q, 1 < p l, recipSum p = 1 / 2, and evaluates stallStart at theta = threshold M."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.diagLayers",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Explicit data for part 5 section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Constructs a weight tuple in Layers h whose l-th entry at (i, j) is (Q l.succ * Matrix.diagonal (w l) * (Q l.castSucc)ᵀ) i j for Q : (j : Fin (L + 1)) -> Matrix (Fin (h j)) (Fin k) R and w : Fin L -> Fin k -> R. The definition itself assumes nothing about L, h, k, Q, or w (in particular, neither orthonormality of Q nor nonnegativity of w)."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsAlignedFrame",
+      "discipline": "stat-ml",
+      "canonical_reference": "Defined by this work (in the Explicit data for part 5 section).",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Asserts that (Q j)ᵀ * Q j = 1 for every j : Fin (L + 1), Q 0 = V, and Q (Fin.last L) = U. The definition itself assumes nothing about L, h, r, U, V, or Q; stalling_solution assumes 2 <= L and 2 <= r."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsCompactSVD",
+      "discipline": "stat-ml",
+      "canonical_reference": "Golub and Van Loan, Matrix Computations, Chapter 2 (thin/compact singular value decomposition); stated in the Explicit data for part 5 section of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Asserts that Uᵀ * U = 1, Vᵀ * V = 1, Antitone s, forall i : Fin r, 0 < s i, and M = U * Matrix.diagonal s * Vᵀ for real matrices M (m by n), U (m by r), V (n by r) and vector s : Fin r -> R. The definition itself assumes no lower bound on m, n, or r (at r = 0 it holds iff M = 0); stalling_solution assumes 2 <= r."
+    },
+    {
+      "decl": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss",
+      "discipline": "stat-ml",
+      "canonical_reference": "Jacot, Ged, Şimşek, Hongler, Gabriel, Saddle-to-Saddle Dynamics in Deep Linear Networks: Small Initialization Training, Symmetry, and Sparsity (arXiv:2106.15933), and Moshtaghifar, Garrod, Schmidt, Thrampoulidis, Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks (OPT 2026 workshop, paper 126); stated in the Summary and Setting sections of this work.",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Computes schatten 2 (M - net W) ^ 2 / 2 for a real h (Fin.last L) by h 0 matrix M and weights W : Layers h. The definition itself places no restrictions on L, h, M, or W."
     }
   ]
 }

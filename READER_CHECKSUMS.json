@@ -20,41 +20,208 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "a94f76f8fee0b4ad1bc26b2eeabd2370026d4768f9690ed66330e6ae08da9870",
-      "source_lines": 92,
-      "reader_sha256": "8e74ba43bf0c2ab57e9790e90aac369bae787f8987e14413d1849bab3279db03",
-      "reader_lines": 94,
+      "source_sha256": "ffba1322c8c22bb7ee8d05c6d36ee515f2a572041408645c8709275fa83eb2ee",
+      "source_lines": 94,
+      "reader_sha256": "d31071435d95d592c7d3ef5d235a50c1c3abd734e4b1e596434ae60ed697f254",
+      "reader_lines": 96,
       "summary": "standalone reader metadata export; reader checksum note added"
     },
     {
+      "path": "SteepestDescentDeepLinearNetworksAttainsSpeed/Defs.lean",
+      "source_sha256": "d03f7714bf65f25a6d3fe9e7f13e40fd71af56534231947e62bab737b8d2c3e5",
+      "source_lines": 185,
+      "reader_sha256": "d03f7714bf65f25a6d3fe9e7f13e40fd71af56534231947e62bab737b8d2c3e5",
+      "reader_lines": 185,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "7e11b2e70be3573bbc07adc3e799d6f04d02723473dd2f7996b524d242548802",
+      "dossier_code_sha256": "7982fa1e7113e1d4b10661e3ba288eb7fe44c79584074d366432fe98ccd1dc54",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "mod_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "mod_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          51,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "SteepestDescentDeepLinearNetworksAttainsSpeed/fidelity-packet-record.json",
-      "source_sha256": "dff2a6a08d29cb277bef37b6daad757d2562d926a611b1b307570ff370e3a94b",
+      "source_sha256": "ce3fd97896c51fe6f8ec4959e7498f2f3cf1e42b89ff85b06b26c570b6363535",
       "source_lines": 239,
-      "reader_sha256": "97c073cd3e75eb3676c41d3caae7726c6cb4562b1ff1c0132cfbb014e036780e",
+      "reader_sha256": "68299e2b091397d25f211735e4b11856f8417279a53c70ec7891622f3973cf19",
       "reader_lines": 234,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "SteepestDescentDeepLinearNetworksAttainsSpeed/fidelity.json",
-      "source_sha256": "fbd6c218b020dca3a1eb6383506274868f885d26406cba409bd967699bb677c3",
-      "source_lines": 592,
-      "reader_sha256": "e00d45b46ec9d15fd196be51c42cc081309074cde84aa521259660853ce9f4ff",
-      "reader_lines": 574,
+      "source_sha256": "e3db4b2a03ec9469c1f0e6e93be8cb1dbb41e1972951b5023ced9186cdca112e",
+      "source_lines": 532,
+      "reader_sha256": "60ccb5615099e244d2aa719f5273afb7a7ea3b8efbff79d19d51c4520182de0a",
+      "reader_lines": 514,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "SteepestDescentDeepLinearNetworksAttainsSpeed/receipt.json",
-      "source_sha256": "c63a71619bf9c54d4686e15b7cee8ba6efa7c4ae69452f40e68ccd26d3699701",
-      "source_lines": 5131,
-      "reader_sha256": "77436f2d09505ba366f856a86949371eece72f8f484d872dffa8484490df8d4e",
-      "reader_lines": 4690,
+      "source_sha256": "3711947b636bb28f3fa2b0ff7e21c0ee03255e0f01f757ab52e64eab5a354cc1",
+      "source_lines": 5147,
+      "reader_sha256": "a7777816cea895b96c7595feda56e0000afd70c3a5f9cb1079fbf6c73f60be92",
+      "reader_lines": 4691,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "b756889c7f282769c2c32886ea4319082750b0e6aa64e417de66e79ad3aaba7c",
+      "source_sha256": "44075b2a3511d6370cbb0e3af94f54d4ad879f6b80bf0a32b8c3657065792213",
       "source_lines": 379,
-      "reader_sha256": "0becc91eef18b959c01a77d6b15b081bf557166eb0a95f211fc3ecc0c14ee230",
+      "reader_sha256": "dd44c6bdae1474767745941504d36864e81b6ae6fb87a383073443df6e561819",
       "reader_lines": 379,
       "summary": "standalone reader metadata export"
     },

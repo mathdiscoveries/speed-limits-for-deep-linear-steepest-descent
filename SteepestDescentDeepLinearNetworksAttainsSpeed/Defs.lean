@@ -42,9 +42,9 @@ multiplicity and counted from `0`, and then zeros. The nonzero ones are those wi
 def sval {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i : ℕ) : ℝ :=
   (Matrix.toEuclideanLin A).singularValues i
 
-/-- The Schatten norm `‖A‖_p` for `0 < p ≤ ∞`: the `ℓ^p` norm of the singular values. For `p = ∞` it is the
-largest singular value, which is the operator norm; for `p = 2` it is the Frobenius norm; for `p < 1` it is
-only a quasi-norm. -/
+/-- The Schatten functional `‖A‖_p` for `0 < p ≤ ∞` applies the `ℓ^p` functional to the singular values.
+For `p = ∞` it is the largest singular value, which is the operator norm. For `p = 2` it is the Frobenius norm.
+For `0 < p < 1` it is a quasi-norm, and it is not a norm when both dimensions are at least two. -/
 def schatten {m n : ℕ} (p : ℝ≥0∞) (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
   if p = ∞ then sval A 0 else (∑ i : Fin n, sval A i ^ p.toReal) ^ (1 / p.toReal)
 

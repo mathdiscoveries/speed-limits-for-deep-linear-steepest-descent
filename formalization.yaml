@@ -67,9 +67,9 @@ sources:
     id: "https://arxiv.org/abs/1606.00668"
     type: paper
     location: "https://arxiv.org/abs/1606.00668"
-    relationship: independently-proves
+    relationship: adapts
     author_endorsement: n/a
-    note: "Theorem 5 writes the Schatten quasi-norm of a matrix, with exponent at most 1, as the minimum of the product of the Schatten norms of its factors, with reciprocal exponents that add up. The library theorem schatten_net_le proves the inequality in it, that this product is at least the quasi-norm of the matrix, by way of Horn's inequality and for all positive exponents, infinite ones included."
+    note: "Theorem 5 writes the Schatten quasi-norm of a matrix, with exponent at most 1, as the minimum of the product of the Schatten norms of its factors, with reciprocal exponents that add up. Using Horn's inequality, schatten_net_le proves the lower bound on the product for every real matrix factorization. It gives ‖W_L ⋯ W_1‖_{1/S} ≤ ∏_l ‖W_l‖_{p_l} for 0 < p_l ≤ ∞ and S = ∑_l 1/p_l, with 1/0 = ∞. It does not assert that a factorization attains the bound."
   - title: "Norm-Constrained Flows and Sign-Based Optimization: Theory and Algorithms"
     authors:
       - "Valentin Leplat"
@@ -79,9 +79,9 @@ sources:
     id: "https://arxiv.org/abs/2508.18510"
     type: paper
     location: "https://arxiv.org/abs/2508.18510"
-    relationship: independently-proves
+    relationship: adapts
     author_endorsement: n/a
-    note: "Proposition 3.1 gives solutions of steepest descent under a norm constraint for every continuously differentiable function, from a general theorem on differential inclusions. solutions_exist is the case of the square loss of a deep linear network with the largest of the layer norms, and is proved here by small steps and a limit."
+    note: "Proposition 3.1 gives solutions of steepest descent under a norm constraint for every continuously differentiable function, from a general theorem on differential inclusions. The theorem solutions_exist treats the special case of the square loss (1/2) ‖M - P(W)‖_F² for a deep linear network with L ≥ 2. The constraint uses the maximum of the layerwise Schatten norms with 1 < p_l ≤ ∞ for every layer. For every target and any initial weights, the proof obtains a solution as a limit of approximate trajectories as the step size tends to zero."
   - title: "Muon^p: Muon with Fractional Spectral Powers"
     authors:
       - "Yihe Dong"
