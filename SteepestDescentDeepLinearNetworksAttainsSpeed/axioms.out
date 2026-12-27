@@ -1,0 +1,1083 @@
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speed_ratio_is_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_attained' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.straight_line_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_is_optimal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.stalling_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.loss_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_exist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_not_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.grad_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_critical_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsCritical.unitStart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ratio_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pot_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.prod_schatten_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_eq_align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.align_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_schatten_lay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuousAt_align' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.ratio_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.frob_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.align_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.critical_of_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.align_eq_of_early' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.align_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.net_eq_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pre_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pre_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.suf_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.suf_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.suf_mul_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.net_eq_suf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pre_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.suf_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.net_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_grad_lay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.isSteepest_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_limit_of_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.straight_of_tight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diag_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frame_of_tight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dec_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_tight_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.tight_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.case_of_ratio_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_add_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_smul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_smul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_neg_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_neg_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_sub_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_zero_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_zero_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_self_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_self_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_sub_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_mul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_dec_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.overlap_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.overlap_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.wpos_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.wneg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.wpos_add_wneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_dec_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.rowDefect_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.colDefect_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.frob_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.weight_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.frob_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dec_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dec_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.grad_ne_zero_lay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsCritical.schatten_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsCritical.align_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.mid_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.mid_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.critical_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.critical_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_rcp_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.invS_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.half_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.critical_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.eq_smul_sfun_sdir_dec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.eq_smul_sfun_sdir' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.critical_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.gram_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.critical_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.critical_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.ae_differentiableAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.sub_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.isPath_of_lipschitz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_top_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_eq_schatten_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_le_dnorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sdir_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_le_dnorm_and' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_le_dnorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.eq_sdir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_le_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_norming' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_le_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_add_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.gram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.symm_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.addCol_castSucc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.addCol_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.addCol_apply_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.addCol_apply_castSucc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.det_addCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.det_addCol_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.eigen_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.mul_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.eigen_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.flow_iff_gflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.abs_entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.layBound_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.norm_le_of_schatten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.norm_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.lipschitzOnWith' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.isPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath.ae_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ae_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.deriv_le_of_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.hasUnitSpeed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speed_of_hasUnitSpeed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.hasUnitSpeed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.ae_hasDerivAt_pot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rate_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.continuousOn_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.intervalIntegrable_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.pot_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Energy.gflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.horn_suf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.det_gram_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.cols_mul_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.cols_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frames_of_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.eq_dec_of_acts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.product_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.grad_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dec_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.hasDerivAt_diagLayers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.velocity_diagLayers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diagLin_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.isPath_diagLayers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frame_res' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.grad_res_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.wt_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.le_one_of_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_wt_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_wt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.prod_wt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diag_critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ray_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.top_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ppre_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.psuf_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ppre_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ppre_mul_psuf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ppre_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.psuf_castSucc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ppre_mul_psuf_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.lay_diagLayers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dec_mul_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dec_mul_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pre_diag_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.suf_diag_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pre_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.net_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.grad_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_dec_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_net_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frame_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ActsOn.pre_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ActsOn.pre_transpose_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ActsOn.suf_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ActsOn.suf_transpose_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ActsOn.net_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ActsOn.grad_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.actsOn_diagLayers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsCompactSVD.sval_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rank_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsCompactSVD.rank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_singular_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_self_eq_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsCompactSVD.sq_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsCompactSVD.ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.isCompactSVD_svd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.svdK_pos_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diag_mul_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_next_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frame_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_sval_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ac_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ac_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ac_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ac_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ac_gronwall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ae_Ioo_of_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.le_dnorm_grad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.mono_pot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.growthBound_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.prod_le_growthBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_two_net_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.abs_frob_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.align_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.net_le_growthBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.contDiff_growthBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.hasDerivAt_growthBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.align_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.dist_line_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.growthBound_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sq_norm_mulVec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_mul_orth_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.det_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.det_gram_mul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.horn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.NearSpeed.norm_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.energy_of_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_limit_gflow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.min_div_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.clip_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_two_sub_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.lay_ne_zero_of_align' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.followsLine_of_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_open_starts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_frob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Continuous.frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_sval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_sum_rpow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_schatten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_dnorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_lay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_pre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_suf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_net' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_grad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.IsAC.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dpre_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.suf_mul_dpre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_sum_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_dpre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.hasDerivAt_pre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.isAC_pre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.hasDerivAt_frob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.isAC_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_pot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_res' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_grad_res' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_dpot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_rate_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.continuous_pot_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.hasDerivAt_pot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.isAC_pot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dpot_le_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.isSteepest_iff_dnorm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.forall_isSteepest_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_rpow_le_of_prod_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.holder_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_one_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.horn_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rcp_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rcp_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rcp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rcp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rcp_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rcp_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum_ne_top' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.toReal_recipSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_rcp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.invS_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.invS_toReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_sval_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.widths_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_rpow_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_net_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_of_equality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ratio_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.near_of_schatten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.start_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.one_le_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pre_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.suf_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.net_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.grad_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.grad_res_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.res_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rate_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pot_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.GFlow.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_castLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_gram_diag' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_svd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.sum_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.dec_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dec_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dec_mul_transpose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.left_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Coupled.right_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_sval_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.le_of_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_limit_classification_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_ratio_is_limit_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_limit_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speed_limit_attained_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.straight_line_uniform_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.threshold_is_optimal_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.stalling_solution_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.loss_derivative_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.solutions_exist_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.solutions_not_unique_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.frob_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.frob_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.sval_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.sval_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.schatten_two_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.schatten_top_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.schatten_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.isCompactSVD_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.isCompactSVD_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.layers_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.layers_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.net_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.net_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.loss_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.loss_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.layerPairing_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.layerPairing_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.isSteepest_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.isSteepest_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.isPath_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.isPath_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.velocity_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.velocity_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.hasUnitSpeed_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.hasUnitSpeed_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.flow_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.flow_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.recipSum_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.recipSum_top_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.recipSum_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.unitStart_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.unitStart_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speedLimit_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speedLimit_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.arrivalTime_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.arrivalTime_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speedRatio_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.speedRatio_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.lineDist_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.lineDist_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.followsLine_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.followsLine_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.align_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.align_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.threshold_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.threshold_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.diagLayers_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.diagLayers_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.isAlignedFrame_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.isAlignedFrame_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.stallStart_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Sanity.stallStart_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pair_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.eq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pair_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.smul_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.net_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.net_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_layer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.scalar_isSteepest_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.steepest_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.steepest_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.unitTarget_sub_net' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.ae_pos_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.velocity_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.isPath_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.flow_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.residual_mul_deriv_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speed_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pos_of_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.flow_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diagTarget_svd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.twos_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diagTarget_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diagTarget_rank_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diagLayers_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.unitTarget_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.residual_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.norm_unitTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.lineDist_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.loss_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.align_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.align_ones_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.steepest_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.flow_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.line_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.followsLine_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.liminf_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit_unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.layer_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.le_arrivalTime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speedRatio_ones' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.one_lt_threeSix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.threeSix_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum_threeSix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diagTarget_sval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diagTarget_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diagTarget_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.svdK_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.svdK_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.svdU_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.svdV_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.svdK_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.svdK_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.svd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sfun_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_svd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_sval_svd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_zero_dec_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sum_rpow_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_le_schatten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_zero_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.eq_zero_of_sval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.schatten_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.one_lt_toReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.conj_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.dnorm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.holder_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.holder_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.orbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.stepCurve_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.orbit_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.stepCurve_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.measurable_stepCurve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.pot_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.integral_stepCurve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.scheme_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_gflow_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_gflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.schatten_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.net_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rank_le_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_target_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.theta_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.exists_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.Speed.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sval_le_of_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.quad_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rigid_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diag_apply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.col_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.rigid_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.diag_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.frob_dec_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.steepest_top_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.toReal_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.coe_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.sdir_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.steepest_direction_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.weyl_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SteepestDescentDeepLinearNetworksAttainsSpeed.weyl' depends on axioms: [propext, Classical.choice, Quot.sound]

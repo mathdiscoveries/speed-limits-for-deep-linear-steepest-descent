@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_classification",
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_ratio_is_limit",
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit",
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_attained",
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.straight_line_uniform",
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_is_optimal",
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.stalling_solution",
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.loss_derivative",
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_exist",
+    "SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_not_unique"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,134 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "When steepest descent on deep linear networks attains its speed limit: a complete classification",
+  "description": "Train a product W_L...W_1 of L >= 2 real matrices to match a nonzero real matrix M by steepest descent on the square loss in continuous time. Layer l moves with speed at most one in the Schatten norm with its own exponent p_l, 1 < p_l <= infinity. All hidden widths are at least the rank of M. Starts are eps times weights with all layer norms at most one, eps -> 0. This Lean 4 package proves that the best starts attain the fastest conceivable time in the limit exactly when the reciprocals 1/p_l sum to 1/2, or every p_l is infinite, or all nonzero singular values of M are equal. At sum 1/2 the product follows the straight line to M from every start whose alignment with M exceeds an explicit threshold. They contain a nonempty open set. If M has rank at least 2, some start exactly at the threshold does not follow the line. No cited result is assumed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/speed-limits-for-deep-linear-steepest-descent",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "deep linear networks",
+    "steepest descent",
+    "Schatten norms",
+    "singular values",
+    "implicit bias",
+    "cs.LG",
+    "math.OC",
+    "math.DS",
+    "MSC 2020: 68T07",
+    "MSC 2020: 15A18",
+    "MSC 2020: 34A60",
+    "MSC 2020: 68V20"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25694116",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/speed-limits-for-deep-linear-steepest-descent",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://opt-ml.org/papers/2026/paper126.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2510.22980",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.04249",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1606.00668",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2508.18510",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.13867",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2605.19781",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2602.06385",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2603.02064",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://opt-ml.org/papers/2026/paper194.pdf",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2603.00742",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.30509",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2601.13474",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2106.15933",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2409.20325",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.15268",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2605.11181",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2010.13927",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

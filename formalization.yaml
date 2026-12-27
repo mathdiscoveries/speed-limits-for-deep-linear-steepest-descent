@@ -1,0 +1,379 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "When steepest descent on deep linear networks attains its speed limit: a complete classification"
+  description: "Train a product W_L...W_1 of L >= 2 real matrices to match a nonzero real matrix M by steepest descent on the square loss in continuous time. Layer l moves with speed at most one in the Schatten norm with its own exponent p_l, 1 < p_l <= infinity. All hidden widths are at least the rank of M. Starts are eps times weights with all layer norms at most one, eps -> 0. This Lean 4 package proves that the best starts attain the fastest conceivable time in the limit exactly when the reciprocals 1/p_l sum to 1/2, or every p_l is infinite, or all nonzero singular values of M are equal. At sum 1/2 the product follows the straight line to M from every start whose alignment with M exceeds an explicit threshold. They contain a nonempty open set. If M has rank at least 2, some start exactly at the threshold does not follow the line. No cited result is assumed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/speed-limits-for-deep-linear-steepest-descent"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.LG", "math.OC", "math.DS"]
+  msc2020: ["68T07", "15A18", "34A60"]
+
+sources:
+  - title: "When steepest descent on deep linear networks attains its speed limit: a complete classification"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25694116"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25694116"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion paper. All 10 compared theorems formalize its results. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/speed-limits-for-deep-linear-steepest-descent."
+  - title: "Power Steepest Mirror Flow: Disentangling Mirror and Steepest Geometries in Deep Linear Networks"
+    authors:
+      - "Mohammad Moshtaghifar"
+      - "Connall Garrod"
+      - "Mark Schmidt"
+      - "Christos Thrampoulidis"
+    id: "https://opt-ml.org/papers/2026/paper126.pdf"
+    type: paper
+    location: "https://opt-ml.org/papers/2026/paper126.pdf"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "OPT 2026 workshop paper, the closest earlier work. For steepest flow with one common exponent s and aligned starts, its Proposition 6 with the threshold s = 2L says when all modes reach the same relative size at the same time. speed_limit_classification changes and extends this condition: with one exponent for each layer it becomes 1/p_1 + ... + 1/p_L = 1/2, and the theorem concerns the arrival time and starts that need not be aligned with M."
+  - title: "How Muon's Spectral Design Benefits Generalization: A Study on Imbalanced Data"
+    authors:
+      - "Bhavya Vasudeva"
+      - "Puneesh Deora"
+      - "Yize Zhao"
+      - "Vatsal Sharan"
+      - "Christos Thrampoulidis"
+    id: "https://arxiv.org/abs/2510.22980"
+    type: paper
+    location: "https://arxiv.org/abs/2510.22980"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Proposition 4 treats spectral descent with finite steps for L >= 2, with equally many inputs and outputs, data for which the second moments E[y x^T] of outputs y and inputs x and E[x x^T] of the inputs share an orthonormal basis of right singular vectors along which the singular values of both do not increase, and aligned layers that start with one common number between 0 and 1 as all their singular values. In the update in its proof, a mode below its final level grows by the step size until it reaches or crosses this level. The closed form displayed in the proposition cuts the crossing step off at the level. The case of speed_limit_attained in which every p_l is infinite uses the same growth in continuous time."
+  - title: "Optimizer Geometry Sets the Pace: Spectral Learning Dynamics in Matrix Factorization"
+    authors:
+      - "Mahalakshmi Sabanayagam"
+      - "Simon Lucey"
+    id: "https://arxiv.org/abs/2610.04249"
+    type: paper
+    location: "https://arxiv.org/abs/2610.04249"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 2 derives, for balanced and aligned starts, one equation for the growth of a mode for each of several optimizers. The solutions in speed_limit_attained for the case in which every p_l is infinite have the growth that its table gives for Muon. The laws for the other optimizers are not treated here."
+  - title: "Unified Scalable Equivalent Formulations for Schatten Quasi-Norms"
+    authors:
+      - "Fanhua Shang"
+      - "Yuanyuan Liu"
+      - "James Cheng"
+    id: "https://arxiv.org/abs/1606.00668"
+    type: paper
+    location: "https://arxiv.org/abs/1606.00668"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 5 writes the Schatten quasi-norm of a matrix, with exponent at most 1, as the minimum of the product of the Schatten norms of its factors, with reciprocal exponents that add up. The library theorem schatten_net_le proves the inequality in it, that this product is at least the quasi-norm of the matrix, by way of Horn's inequality and for all positive exponents, infinite ones included."
+  - title: "Norm-Constrained Flows and Sign-Based Optimization: Theory and Algorithms"
+    authors:
+      - "Valentin Leplat"
+      - "Sergio Mayorga"
+      - "Roland Hildebrand"
+      - "Alexander Gasnikov"
+    id: "https://arxiv.org/abs/2508.18510"
+    type: paper
+    location: "https://arxiv.org/abs/2508.18510"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Proposition 3.1 gives solutions of steepest descent under a norm constraint for every continuously differentiable function, from a general theorem on differential inclusions. solutions_exist is the case of the square loss of a deep linear network with the largest of the layer norms, and is proved here by small steps and a limit."
+  - title: "Muon^p: Muon with Fractional Spectral Powers"
+    authors:
+      - "Yihe Dong"
+      - "Will Sawin"
+    id: "https://arxiv.org/abs/2606.13867"
+    type: paper
+    location: "https://arxiv.org/abs/2606.13867"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Theorem 2.1 gives a maximiser of <G,X> over a ball of the Schatten norm with an exponent above 2, for square matrices. The library theorem steepest_direction_unique proves this for every finite exponent above 1 and G != 0 of any size, and that the maximiser is unique."
+  - title: "From SGD to Muon: Adaptive Optimization via Schatten-p Norms"
+    authors:
+      - "Thomas Massena"
+      - "Corentin Friedrich"
+      - "Mathieu Serrurier"
+    id: "https://arxiv.org/abs/2605.19781"
+    type: paper
+    location: "https://arxiv.org/abs/2605.19781"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "Proposition 1 gives the direction that solves the linear problem over a ball of the Schatten norm with a finite exponent of at least 2. The library theorem steepest_direction_unique proves this for every finite exponent above 1 and a nonzero matrix, with uniqueness."
+  - title: "Uniform Spectral Growth under Factor-wise Gradient Orthogonalization in Low-Rank Matrix Factorization"
+    authors:
+      - "Changmin Kang"
+      - "Jihun Yun"
+      - "Baekrok Shin"
+      - "Yeseul Cho"
+      - "Chulhee Yun"
+    id: "https://arxiv.org/abs/2602.06385"
+    type: paper
+    location: "https://arxiv.org/abs/2602.06385"
+    relationship: background
+    author_endorsement: n/a
+    note: "Theorem 4.1 treats two factors of width equal to the rank of the target and a smoothed spectral flow, in a joint limit of small start and small smoothing: the active singular values grow together until each one reaches its target."
+  - title: "Never Saddle for Reparameterized Steepest Descent as Mirror Flow"
+    authors:
+      - "Tom Jacobs"
+      - "Chao Zhou"
+      - "Rebekka Burkholz"
+    id: "https://arxiv.org/abs/2603.02064"
+    type: paper
+    location: "https://arxiv.org/abs/2603.02064"
+    relationship: background
+    author_endorsement: n/a
+    note: "Treats steepest flow for deep diagonal reparameterizations in coordinatewise norms."
+  - title: "Sign Descent Sees the Internal Basis: Opposite Learning Orders in Deep Matrix Factorization"
+    authors:
+      - "Arman Lotfalikhani"
+      - "Connall Garrod"
+      - "Christos Thrampoulidis"
+    id: "https://opt-ml.org/papers/2026/paper194.pdf"
+    type: paper
+    location: "https://opt-ml.org/papers/2026/paper194.pdf"
+    relationship: background
+    author_endorsement: n/a
+    note: "OPT 2026 workshop paper. Treats entrywise sign descent for deep matrix factorization and compares it with spectral descent."
+  - title: "To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters"
+    authors:
+      - "Sara Dragutinović"
+      - "Yedi Zhang"
+      - "Rajesh Ranganath"
+    id: "https://arxiv.org/abs/2603.00742"
+    type: paper
+    location: "https://arxiv.org/abs/2603.00742"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares gradient flow with spectral gradient flow for linear networks with two layers."
+  - title: "Muon learns balanced solutions in matrix factorization without slow saddle-to-saddle dynamics"
+    authors:
+      - "Mark Rhee"
+      - "Jamie Simon"
+      - "Dhruva Karkada"
+    id: "https://arxiv.org/abs/2606.30509"
+    type: paper
+    location: "https://arxiv.org/abs/2606.30509"
+    relationship: background
+    author_endorsement: n/a
+    note: "Describes Muon for two factors by calculations that the authors do not present as rigorous proofs."
+  - title: "Preconditioning Benefits of Spectral Orthogonalization in Muon"
+    authors:
+      - "Jianhao Ma"
+      - "Yu Huang"
+      - "Yuejie Chi"
+      - "Yuxin Chen"
+    id: "https://arxiv.org/abs/2601.13474"
+    type: paper
+    location: "https://arxiv.org/abs/2601.13474"
+    relationship: background
+    author_endorsement: n/a
+    note: "Analyses a simplified form of Muon with discrete steps for symmetric matrix factorization."
+  - title: "Saddle-to-Saddle Dynamics in Deep Linear Networks: Small Initialization Training, Symmetry, and Sparsity"
+    authors:
+      - "Arthur Jacot"
+      - "François Ged"
+      - "Berfin Şimşek"
+      - "Clément Hongler"
+      - "Franck Gabriel"
+    id: "https://arxiv.org/abs/2106.15933"
+    type: paper
+    location: "https://arxiv.org/abs/2106.15933"
+    relationship: background
+    author_endorsement: n/a
+    note: "Treats Euclidean gradient flow of deep linear networks from small starts."
+  - title: "Old Optimizer, New Norm: An Anthology"
+    authors:
+      - "Jeremy Bernstein"
+      - "Laker Newhouse"
+    id: "https://arxiv.org/abs/2409.20325"
+    type: paper
+    location: "https://arxiv.org/abs/2409.20325"
+    relationship: background
+    author_endorsement: n/a
+    note: "Proposition 7 describes one step of steepest descent when every layer has its own norm. Its step size is common to all layers and depends on the gradient. The flow here moves the layers in the same directions when no layer gradient vanishes, with speed one in each layer."
+  - title: "When to use what Schatten-p norm in deep learning?"
+    authors:
+      - "Thomas Pethick"
+    id: "https://arxiv.org/abs/2606.15268"
+    type: paper
+    location: "https://arxiv.org/abs/2606.15268"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares Schatten exponents by upper bounds for convex objectives."
+  - title: "Muon is Not That Special: Random or Inverted Spectra Work Just as Well"
+    authors:
+      - "Zakhar Shumaylov"
+      - "Nathaël Da Costa"
+      - "Peter Zaika"
+      - "Bálint Mucsányi"
+      - "Alex Massucco"
+      - "Yoav Gelberg"
+      - "Carola-Bibiane Schönlieb"
+      - "Yarin Gal"
+      - "Philipp Hennig"
+    id: "https://arxiv.org/abs/2605.11181"
+    type: paper
+    location: "https://arxiv.org/abs/2605.11181"
+    relationship: background
+    author_endorsement: n/a
+    note: "Compares steepest descent in unitarily invariant norms with other spectral updates."
+  - title: "A novel variational form of the Schatten-p quasi-norm"
+    authors:
+      - "Paris Giampouras"
+      - "René Vidal"
+      - "Athanasios Rontogiannis"
+      - "Benjamin Haeffele"
+    id: "https://arxiv.org/abs/2010.13927"
+    type: paper
+    location: "https://arxiv.org/abs/2010.13927"
+    relationship: background
+    author_endorsement: n/a
+    note: "Writes Schatten quasi-norms with exponent at most 1 as minima over the columns of two factors."
+  - title: "Flavors of Margin: Implicit Bias of Steepest Descent in Homogeneous Neural Networks"
+    authors:
+      - "Nikolaos Tsilivis"
+      - "Eitan Gronich"
+      - "Julia Kempe"
+      - "Gal Vardi"
+    id: "https://arxiv.org/abs/2410.22069"
+    type: paper
+    location: "https://arxiv.org/abs/2410.22069"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 3.4 treats steepest flow on the exponential loss for any norm and a homogeneous, locally Lipschitz network that admits a chain rule for every Clarke subgradient along absolutely continuous curves and whose loss falls below one at some time. It shows that every limit direction is proportional to a point that satisfies the first-order conditions of a margin problem. The proof of straight_line_uniform uses the same kind of limit directions for the flow near zero, for a product of layer norms, and adds the values of the alignment there and the threshold."
+  - title: "The Implicit Bias of Adam and Muon on Smooth Homogeneous Neural Networks"
+    authors:
+      - "Eitan Gronich"
+      - "Gal Vardi"
+    id: "https://arxiv.org/abs/2602.16340"
+    type: paper
+    location: "https://arxiv.org/abs/2602.16340"
+    relationship: background
+    author_endorsement: n/a
+    note: "Margin results for steepest descent with momentum on exponentially tailed losses."
+  - title: "From Parallel to Sequential: Small-Batch Noise Restores Simplicity Bias of Muon"
+    authors:
+      - "Tom Jacobs"
+      - "Rebekka Burkholz"
+    id: "https://arxiv.org/abs/2610.16868"
+    type: paper
+    location: "https://arxiv.org/abs/2610.16868"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Theorem 4.1 solves spectral flow for one singular value of a product of two factors with aligned singular vectors. The case of speed_limit_attained in which every p_l is infinite has the same growth of modes, for every number of layers."
+  - title: "The Loss Does Not See the Basis, but Adam Does"
+    authors:
+      - "Devender Singh"
+    id: "https://arxiv.org/abs/2608.05136"
+    type: paper
+    location: "https://arxiv.org/abs/2608.05136"
+    relationship: background
+    author_endorsement: n/a
+    note: "Proposition A.8 compares a greedy schedule with an equal-rate schedule for two aligned modes in two factors."
+  - title: "Implicit Bias of Spectral Descent and Muon on Multiclass Separable Data"
+    authors:
+      - "Chen Fan"
+      - "Mark Schmidt"
+      - "Christos Thrampoulidis"
+    id: "https://arxiv.org/abs/2502.04664"
+    type: paper
+    location: "https://arxiv.org/abs/2502.04664"
+    relationship: background
+    author_endorsement: n/a
+    note: "Margin results for linear classifiers under steepest descent in entrywise and Schatten norms. Compared from its abstract only."
+  - title: "The Implicit Bias of Steepest Descent with Mini-batch Stochastic Gradient"
+    authors:
+      - "Jichu Li"
+      - "Xuan Tang"
+      - "Difan Zou"
+    id: "https://arxiv.org/abs/2602.11557"
+    type: paper
+    location: "https://arxiv.org/abs/2602.11557"
+    relationship: background
+    author_endorsement: n/a
+    note: "Margin results for linear classifiers with mini-batches under entrywise and Schatten norms. Compared from its abstract only."
+  - title: "Verifying and Strengthening Neural Tangent Kernel Theory"
+    authors:
+      - "Hao Zhu"
+    id: "https://arxiv.org/abs/2611.27487"
+    type: paper
+    location: "https://arxiv.org/abs/2611.27487"
+    relationship: background
+    author_endorsement: n/a
+    note: "Formalizes in Lean 4 the convergence of gradient flow for wide two-layer networks. The present package does not use it."
+  - title: "The Non-Linearity Perturbation Threshold: Width Scaling and Landscape Bifurcations in Deep Learning"
+    authors:
+      - "Michael Alexander"
+    id: "https://arxiv.org/abs/2604.01334"
+    type: paper
+    location: "https://arxiv.org/abs/2604.01334"
+    relationship: background
+    author_endorsement: n/a
+    note: "Reports that its algebraic theorems on loss landscapes are verified in Lean 4. The present package does not use it."
+
+related_formalizations:
+  - id: "SchattenPDeepLinearCriticalExponents"
+    relationship: adapts
+    note: "Lean 4 package SchattenPDeepLinearCriticalExponents by the same maintainer, for one common Schatten exponent p in all layers. The modules on singular values, Schatten norms, limits of solutions and the certificate for S = 1/2 are adapted from it. The present package gives every layer its own exponent, and does not import the other one."
+  - id: "https://arxiv.org/abs/2611.27487"
+    relationship: independent
+    note: "Verifying and Strengthening Neural Tangent Kernel Theory (Hao Zhu) formalizes in Lean 4 the convergence of gradient flow for wide two-layer networks, with existence and uniqueness of the flow. The present package does not use it, and treats linear networks in other norms."
+  - id: "https://arxiv.org/abs/2604.01334"
+    relationship: independent
+    note: "The Non-Linearity Perturbation Threshold: Width Scaling and Landscape Bifurcations in Deep Learning (Michael Alexander) reports that its algebraic theorems on loss landscapes are verified in Lean 4. The present package does not use it, and treats a different problem."
+
+status:
+  scope: "All 10 theorems listed in comparator.json are proved in Solution.lean and the library in Lean 4 (v4.35.0, Mathlib v4.35.0) without a cited hypothesis: speed_limit_classification, speed_ratio_is_limit, speed_limit, speed_limit_attained, straight_line_uniform, threshold_is_optimal, stalling_solution, loss_derivative, solutions_exist, solutions_not_unique. SteepestDescentDeepLinearNetworksAttainsSpeed/Verify.lean prints the axioms of 535 public theorems, 473 in the library modules and 62 in SteepestDescentDeepLinearNetworksAttainsSpeed/Sanity.lean. The library and Solution.lean contain no sorry and no native_decide. Challenge.lean holds the 10 statements with placeholder proofs, for the comparison of Solution.lean with Challenge.lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "The human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow and curated the repository without writing or refereeing proofs. AI systems carried out the mathematical discovery, wrote the proof and wrote the Lean 4 formalization. Mechanical proof checking is done by the Lean 4 kernel (lake build, the axiom report SteepestDescentDeepLinearNetworksAttainsSpeed/Verify.lean and the tests in SteepestDescentDeepLinearNetworksAttainsSpeed/Sanity.lean). The package is configured for the Palomar Comparator (comparator.json), but no Palomar Comparator replay has been run."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+      prompting_notes: "The human maintainer built and operated the automated discovery and formalization pipeline. AI systems posed the question, proved the theorem and wrote the Lean 4 library."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. The human maintainer directed problem selection, workflow operation and release curation. AI systems carried out the mathematical discovery, the written proof and the Lean 4 formalization. The Lean 4 kernel performs the mechanical checking. The package is configured for the Palomar Comparator, but no Palomar Comparator replay has been run. No human mathematician has yet refereed the proof. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "Layers and singular values are numbered from 0 in Lean. Curves of weights are functions of a real variable, and their values at negative times play no part. The flow is defined without naming the gradient: the pairing of the negative gradient of the loss in layer l with X is written as the pairing of the residual M - P(W) with the product in which layer l is replaced by X. The exponents are extended nonnegative reals, and the compared theorems on the flow, except speed_ratio_is_limit and loss_derivative, assume 1 < p_l for every layer. The speed ratio R takes values in [0, infinity] and is defined with two lower limits and infima over starts, solutions and times; speed_ratio_is_limit shows that the outer one is a limit. Suprema over time and limits as eps -> 0+ are written with quantifiers, uniformly over all solutions. The alignment J is 0 by convention when a layer vanishes."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SteepestDescentDeepLinearNetworksAttainsSpeed"
+  theorems:
+    - name: "speed_limit_classification"
+      informal: "(1) R >= 1. (2) R = 1 if and only if S = 1/2, or all nonzero singular values of M are equal, or every p_l is infinity. (3) If S = 1/2, then from every start Wbar with J(Wbar) > theta_M the supremum over t >= 0 of ||P(W(t)) - min(1, t^L/||M||_F) M||_F tends to 0 as eps -> 0+, uniformly over all solutions W of the flow from eps Wbar; and there is a nonempty open set of tuples that are starts with J > theta_M. R is the lower limit, first as eps -> 0+ and then as delta -> 0+, of tau(eps,delta)/T_*, where tau(eps,delta) is the infimum of the times t >= 0 with ||M - P(W(t))||_F <= delta ||M||_F over all starts Wbar and all solutions W of the flow from eps Wbar, and T_* = ||M||_(1/S)^(1/L), with 1/S = infinity if S = 0. J(W) = <M,P(W)> / (||W_1||_(p_1)...||W_L||_(p_L)), set to 0 if a layer vanishes, and theta_M = (||M||_F^2 - s_r^2)^(1/2), where s_r is the smallest nonzero singular value of M. The flow is layerwise steepest descent on (1/2)||M - P(W)||_F^2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_(p_l) <= 1, where G_l is the negative gradient of the loss in layer l. A start is a tuple Wbar with ||Wbar_l||_(p_l) <= 1 for every l. M is nonzero, and the hidden widths h_1, ..., h_(L-1) are at least r. Here L >= 2 (the number of layers), P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns, M is a real h_L x h_0 matrix of rank r, 1 < p_l <= infinity for every layer, and S = 1/p_1 + ... + 1/p_L with 1/infinity = 0."
+    - name: "speed_ratio_is_limit"
+      informal: "The outer lower limit in the definition of R is a limit: as delta -> 0+, the lower limit as eps -> 0+ of tau(eps,delta)/T_* tends to R in [0,infinity]. This holds for all widths, every real M and arbitrary exponents p_l in [0,infinity], and for every number L of layers. R is the lower limit, first as eps -> 0+ and then as delta -> 0+, of tau(eps,delta)/T_*, where tau(eps,delta) is the infimum of the times t >= 0 with ||M - P(W(t))||_F <= delta ||M||_F over all starts Wbar and all solutions W of the flow from eps Wbar, and T_* = ||M||_(1/S)^(1/L), with 1/S = infinity if S = 0. The flow is layerwise steepest descent on (1/2)||M - P(W)||_F^2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_(p_l) <= 1, where G_l is the negative gradient of the loss in layer l. A start is a tuple Wbar with ||Wbar_l||_(p_l) <= 1 for every l."
+    - name: "speed_limit"
+      informal: "Consider absolutely continuous paths of weights with ||W_l(0)||_(p_l) <= eps and ||dW_l/dt||_(p_l) <= 1 at almost every time t >= 0, for every layer l. They need not solve the flow. (1) ||P(W(t))||_(1/S) <= (eps + t)^L for all t >= 0. (2) For 0 <= eps <= T_* = ||M||_(1/S)^(1/L), the least time at which such a path can be at M is exactly T_* - eps. Here 1/S = infinity if S = 0. M is nonzero, and the hidden widths h_1, ..., h_(L-1) are at least r. Here L >= 2 (the number of layers), P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns, M is a real h_L x h_0 matrix of rank r, 1 < p_l <= infinity for every layer, and S = 1/p_1 + ... + 1/p_L with 1/infinity = 0."
+    - name: "speed_limit_attained"
+      informal: "Suppose that S = 1/2, or all nonzero singular values of M are equal, or every p_l is infinity. For eps >= 0 with eps^L < s_r, the smallest nonzero singular value of M, there are a start Wbar and a solution W of the flow from eps Wbar with P(W(T_* - eps)) = M, and T_* - eps >= 0. Here T_* = ||M||_(1/S)^(1/L), with 1/S = infinity if S = 0. The flow is layerwise steepest descent on (1/2)||M - P(W)||_F^2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_(p_l) <= 1, where G_l is the negative gradient of the loss in layer l. A start is a tuple Wbar with ||Wbar_l||_(p_l) <= 1 for every l. M is nonzero, and the hidden widths h_1, ..., h_(L-1) are at least r. Here L >= 2 (the number of layers), P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns, M is a real h_L x h_0 matrix of rank r, 1 < p_l <= infinity for every layer, and S = 1/p_1 + ... + 1/p_L with 1/infinity = 0."
+    - name: "straight_line_uniform"
+      informal: "Let S = 1/2 and eta > 0. For every gamma > 0 there is eps_0 > 0 such that ||P(W(t)) - min(1, t^L/||M||_F) M||_F <= gamma for all 0 < eps < eps_0, all starts Wbar with J(Wbar) >= theta_M + eta, all solutions W of the flow from eps Wbar and all t >= 0. The number eps_0 does not depend on the norms of the layers of Wbar. J(W) = <M,P(W)> / (||W_1||_(p_1)...||W_L||_(p_L)), set to 0 if a layer vanishes, and theta_M = (||M||_F^2 - s_r^2)^(1/2), where s_r is the smallest nonzero singular value of M. The flow is layerwise steepest descent on (1/2)||M - P(W)||_F^2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_(p_l) <= 1, where G_l is the negative gradient of the loss in layer l. A start is a tuple Wbar with ||Wbar_l||_(p_l) <= 1 for every l. M is nonzero, and the hidden widths h_1, ..., h_(L-1) are at least r. Here L >= 2 (the number of layers), P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns, M is a real h_L x h_0 matrix of rank r, 1 < p_l <= infinity for every layer, and S = 1/p_1 + ... + 1/p_L with 1/infinity = 0."
+    - name: "threshold_is_optimal"
+      informal: "Let S = 1/2 and r >= 2. There is a start Wbar with J(Wbar) = theta_M such that for every eps with 0 < eps < theta_M^(1/L) some solution W of the flow from eps Wbar satisfies ||P(W(t)) - M||_F >= s_r for all t >= 0. In particular the convergence to the straight line min(1, t^L/||M||_F) M, uniform in t >= 0 and over the solutions, fails from Wbar. J(W) = <M,P(W)> / (||W_1||_(p_1)...||W_L||_(p_L)), set to 0 if a layer vanishes, and theta_M = (||M||_F^2 - s_r^2)^(1/2), where s_r is the smallest nonzero singular value of M. The flow is layerwise steepest descent on (1/2)||M - P(W)||_F^2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_(p_l) <= 1, where G_l is the negative gradient of the loss in layer l. A start is a tuple Wbar with ||Wbar_l||_(p_l) <= 1 for every l. M is nonzero, and the hidden widths h_1, ..., h_(L-1) are at least r. Here L >= 2 (the number of layers), P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns, M is a real h_L x h_0 matrix of rank r, 1 < p_l <= infinity for every layer, and S = 1/p_1 + ... + 1/p_L with 1/infinity = 0."
+    - name: "stalling_solution"
+      informal: "Let S = 1/2, let M = U diag(s_1,...,s_r) V^T be a compact singular value decomposition with r >= 2 and s_1 >= ... >= s_r > 0, and let Q_0 = V, Q_1, ..., Q_L = U be matrices with r orthonormal columns, Q_l with h_l rows. Write f^l_i for the i-th column of Q_l, and put Wbar_l = sum_(i<=r-1) (s_i/theta_M)^(2/p_l) f^l_i (f^(l-1)_i)^T. Then ||Wbar_l||_(p_l) = 1 for every l and J(Wbar) = theta_M. For 0 < eps < theta_M^(1/L), the curve W(t) = min(eps + t, theta_M^(1/L)) Wbar solves the flow, and P(W(t)) = (min(eps + t, theta_M^(1/L))^L/theta_M) sum_(i<=r-1) s_i u_i v_i^T for all t >= 0, where u_i and v_i are the columns of U and V. J(W) = <M,P(W)> / (||W_1||_(p_1)...||W_L||_(p_L)), set to 0 if a layer vanishes, and theta_M = (||M||_F^2 - s_r^2)^(1/2), where s_r is the smallest nonzero singular value of M. The flow is layerwise steepest descent on (1/2)||M - P(W)||_F^2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_(p_l) <= 1, where G_l is the negative gradient of the loss in layer l. A start is a tuple Wbar with ||Wbar_l||_(p_l) <= 1 for every l. Here L >= 2 (the number of layers), P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns, M is a real h_L x h_0 matrix of rank r, 1 < p_l <= infinity for every layer, and S = 1/p_1 + ... + 1/p_L with 1/infinity = 0."
+    - name: "loss_derivative"
+      informal: "If layer l moves from W_l in the direction X and the other layers are fixed, the derivative of (1/2)||M - P(W)||_F^2 is -<G_l,X>, where <G_l,X> = <M - P(W), P(W with layer l replaced by X)>. This holds for all widths, every number of layers, all weights W, every real M of the size of P(W) and every X of the size of W_l. So the maximisers in the definition of the flow are the directions of steepest descent."
+    - name: "solutions_exist"
+      informal: "For all widths, every M and every tuple of weights W_0, the flow has a solution on [0,infinity) with W(0) = W_0. The flow is layerwise steepest descent on (1/2)||M - P(W)||_F^2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_(p_l) <= 1, where G_l is the negative gradient of the loss in layer l. A start is a tuple Wbar with ||Wbar_l||_(p_l) <= 1 for every l. Here L >= 2 (the number of layers), P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns, M is a real h_L x h_0 matrix of rank r, 1 < p_l <= infinity for every layer, and S = 1/p_1 + ... + 1/p_L with 1/infinity = 0."
+    - name: "solutions_not_unique"
+      informal: "Let S = 1/2. The constant curve 0 solves the flow, and there is another solution W with W(0) = 0 and P(W(T_*)) = M, where T_* = ||M||_(1/S)^(1/L) = ||M||_F^(1/L). The flow is layerwise steepest descent on (1/2)||M - P(W)||_F^2 in continuous time: W is absolutely continuous on bounded intervals, and at almost every time t >= 0 each dW_l/dt maximises <G_l,X> over ||X||_(p_l) <= 1, where G_l is the negative gradient of the loss in layer l. A start is a tuple Wbar with ||Wbar_l||_(p_l) <= 1 for every l. M is nonzero, and the hidden widths h_1, ..., h_(L-1) are at least r. Here L >= 2 (the number of layers), P(W) = W_L...W_1 is a product of real matrices, W_l with h_l rows and h_(l-1) columns, M is a real h_L x h_0 matrix of rank r, 1 < p_l <= infinity for every layer, and S = 1/p_1 + ... + 1/p_L with 1/infinity = 0."

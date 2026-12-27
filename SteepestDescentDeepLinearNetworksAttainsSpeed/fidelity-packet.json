@@ -1,0 +1,447 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.Flow",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    (Fin L → ENNReal) →\n      Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → (ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath W ∧\n    ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0),\n      ∀ (l : Fin L),\n        SteepestDescentDeepLinearNetworksAttainsSpeed.IsSteepest (p l)\n          (M - SteepestDescentDeepLinearNetworksAttainsSpeed.net (W t)) (W t) l\n          (SteepestDescentDeepLinearNetworksAttainsSpeed.velocity W t l)"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.FollowsLine",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    (Fin L → ENNReal) →\n      Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  ∀ η > 0,\n    ∃ ε₀ > 0,\n      ∀ ε ∈ Set.Ioo 0 ε₀,\n        ∀ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h),\n          SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M W →\n            W 0 = ε • Wbar → ∀ (t : ℝ), 0 ≤ t → SteepestDescentDeepLinearNetworksAttainsSpeed.lineDist M W t ≤ η"
+    },
+    {
+      "equations": [
+        {
+          "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.HasUnitSpeed.eq_1",
+          "statement": "∀ {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal) (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.HasUnitSpeed p W = ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0), ∀ (l : Fin L), SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l) ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (SteepestDescentDeepLinearNetworksAttainsSpeed.velocity W t l)) ≤ 1"
+        }
+      ],
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.HasUnitSpeed",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} → (Fin L → ENNReal) → (ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal)\n    (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0),\n    ∀ (l : Fin L),\n      SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l)\n          (Matrix.of (SteepestDescentDeepLinearNetworksAttainsSpeed.velocity W t l)) ≤\n        1",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal)\n    (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Ici 0),\n    ∀ (l : Fin L),\n      SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l)\n          ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ)\n            (SteepestDescentDeepLinearNetworksAttainsSpeed.velocity W t l)) ≤\n        1"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsAlignedFrame",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    {r : ℕ} →\n      Matrix (Fin (h (Fin.last L))) (Fin r) ℝ →\n        Matrix (Fin (h 0)) (Fin r) ℝ → ((j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} {r : ℕ} (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ)\n    (V : Matrix (Fin (h 0)) (Fin r) ℝ) (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) =>\n  (∀ (j : Fin (L + 1)), (Q j).transpose * Q j = 1) ∧ Q 0 = V ∧ Q (Fin.last L) = U"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsCompactSVD",
+      "type": "{m n r : ℕ} → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin r) ℝ → (Fin r → ℝ) → Matrix (Fin n) (Fin r) ℝ → Prop",
+      "value": "fun {m n r : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) (U : Matrix (Fin m) (Fin r) ℝ) (s : Fin r → ℝ)\n    (V : Matrix (Fin n) (Fin r) ℝ) =>\n  U.transpose * U = 1 ∧\n    V.transpose * V = 1 ∧ Antitone s ∧ (∀ (i : Fin r), 0 < s i) ∧ M = U * Matrix.diagonal s * V.transpose"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath",
+      "type": "{L : ℕ} → {h : Fin (L + 1) → ℕ} → (ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  ∀ (T : ℝ), 0 ≤ T → AbsolutelyContinuousOnInterval W 0 T"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.IsSteepest",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    ENNReal →\n      Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ →\n        SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h →\n          (l : Fin L) → (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (R : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) (l : Fin L)\n    (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.schatten p (Matrix.of X) ≤ 1 ∧\n    ∀ (Y : Fin (h l.succ) → Fin (h l.castSucc) → ℝ),\n      SteepestDescentDeepLinearNetworksAttainsSpeed.schatten p (Matrix.of Y) ≤ 1 →\n        SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing R W l Y ≤\n          SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing R W l X",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : ENNReal) (R : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) (l : Fin L)\n    (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.schatten p\n        ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) X) ≤\n      1 ∧\n    ∀ (Y : Fin (h l.succ) → Fin (h l.castSucc) → ℝ),\n      SteepestDescentDeepLinearNetworksAttainsSpeed.schatten p\n            ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ)\n              Y) ≤\n          1 →\n        SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing R W l Y ≤\n          SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing R W l X"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.Layers",
+      "type": "{L : ℕ} → (Fin (L + 1) → ℕ) → Type",
+      "value": "fun {L : ℕ} (h : Fin (L + 1) → ℕ) => (l : Fin L) → Fin (h l.succ) → Fin (h l.castSucc) → ℝ"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart",
+      "type": "{L : ℕ} → {h : Fin (L + 1) → ℕ} → (Fin L → ENNReal) → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h → Prop",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal)\n    (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  ∀ (l : Fin L), SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l) (Matrix.of (Wbar l)) ≤ 1",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal)\n    (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  ∀ (l : Fin L),\n    SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l)\n        ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ)\n          (Wbar l)) ≤\n      1"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.align",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    (Fin L → ENNReal) →\n      Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.frob M (SteepestDescentDeepLinearNetworksAttainsSpeed.net W) /\n    ∏ l : Fin L, SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l) (Matrix.of (W l))",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.frob M (SteepestDescentDeepLinearNetworksAttainsSpeed.net W) /\n    ∏ l : Fin L,\n      SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l)\n        ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W l))"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime",
+      "type": "{L : ℕ} → {h : Fin (L + 1) → ℕ} → (Fin L → ENNReal) → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → ℝ → ℝ → ENNReal",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (ε δ : ℝ) =>\n  ⨅ (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h),\n    ⨅ (_ : SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart p Wbar),\n      ⨅ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h),\n        ⨅ (_ : SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M W ∧ W 0 = ε • Wbar),\n          ⨅ (t : NNReal),\n            ⨅ (_ :\n              SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2\n                  (M - SteepestDescentDeepLinearNetworksAttainsSpeed.net (W ↑t)) ≤\n                δ * SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2 M),\n              ↑t",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (ε δ : ℝ) =>\n  ⨅ (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h),\n    ⨅ (_ : SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart p Wbar),\n      ⨅ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h),\n        ⨅ (_ : SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M W ∧ W 0 = ε • Wbar),\n          ⨅ (t : NNReal),\n            ⨅ (_ :\n              SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2\n                  (M - SteepestDescentDeepLinearNetworksAttainsSpeed.net (W (↑t : ℝ))) ≤\n                δ * SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2 M),\n              (↑t : ENNReal)"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.diagLayers",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    {k : ℕ} →\n      ((j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) →\n        (Fin L → Fin k → ℝ) → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} {k : ℕ} (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin k) ℝ) (w : Fin L → Fin k → ℝ)\n    (l : Fin L) (i : Fin (h l.succ)) (j : Fin (h l.castSucc)) =>\n  (Q l.succ * Matrix.diagonal (w l) * (Q l.castSucc).transpose) i j"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.frob",
+      "type": "{m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → Matrix (Fin m) (Fin n) ℝ → ℝ",
+      "value": "fun {m n : ℕ} (A B : Matrix (Fin m) (Fin n) ℝ) => (A.transpose * B).trace"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ →\n      SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h →\n        (l : Fin L) → (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (R : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) (l : Fin L)\n    (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.frob R\n    (SteepestDescentDeepLinearNetworksAttainsSpeed.net (Function.update W l X))"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.lineDist",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → (ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) → ℝ → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) (t : ℝ) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2\n    (SteepestDescentDeepLinearNetworksAttainsSpeed.net (W t) -\n      min 1 (t ^ L / SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2 M) • M)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss.eq_1",
+          "statement": "∀ {L : ℕ} {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.loss M W = SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2 (M - SteepestDescentDeepLinearNetworksAttainsSpeed.net W) ^ 2 / 2"
+        }
+      ],
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h → ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ)\n    (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2 (M - SteepestDescentDeepLinearNetworksAttainsSpeed.net W) ^\n      2 /\n    2"
+    },
+    {
+      "equations": [
+        {
+          "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.net.eq_1",
+          "statement": "∀ {L : ℕ} {h : Fin (L + 1) → ℕ} (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.net W = Fin.induction 1 (fun (l : Fin L) (Q : Matrix (Fin (h l.castSucc)) (Fin (h 0)) ℝ) => (Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W l) * Q) (Fin.last L)"
+        }
+      ],
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.net",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  Fin.induction 1 (fun (l : Fin L) (Q : Matrix (Fin (h l.castSucc)) (Fin (h 0)) ℝ) => Matrix.of (W l) * Q) (Fin.last L)",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) =>\n  Fin.induction 1\n    (fun (l : Fin L) (Q : Matrix (Fin (h l.castSucc)) (Fin (h 0)) ℝ) =>\n      (Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W l) *\n        Q)\n    (Fin.last L)"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum",
+      "type": "{L : ℕ} → (Fin L → ENNReal) → ENNReal",
+      "value": "fun {L : ℕ} (p : Fin L → ENNReal) => ∑ l : Fin L, (p l)⁻¹"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.schatten",
+      "type": "{m n : ℕ} → ENNReal → Matrix (Fin m) (Fin n) ℝ → ℝ",
+      "value": "fun {m n : ℕ} (p : ENNReal) (A : Matrix (Fin m) (Fin n) ℝ) =>\n  if p = ⊤ then SteepestDescentDeepLinearNetworksAttainsSpeed.sval A 0\n  else (∑ i : Fin n, SteepestDescentDeepLinearNetworksAttainsSpeed.sval A ↑i ^ p.toReal) ^ (1 / p.toReal)",
+      "value_typed": "fun {m n : ℕ} (p : ENNReal) (A : Matrix (Fin m) (Fin n) ℝ) =>\n  if p = ⊤ then SteepestDescentDeepLinearNetworksAttainsSpeed.sval A 0\n  else (∑ i : Fin n, SteepestDescentDeepLinearNetworksAttainsSpeed.sval A (↑i : ℕ) ^ p.toReal) ^ (1 / p.toReal)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit",
+      "type": "{L : ℕ} → (Fin L → ENNReal) → {m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → ℝ",
+      "value": "fun {L : ℕ} (p : Fin L → ENNReal) {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p)⁻¹\n      M ^\n    (1 / ↑L)",
+      "value_typed": "fun {L : ℕ} (p : Fin L → ENNReal) {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p)⁻¹\n      M ^\n    (1 / (↑L : ℝ))"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedRatio",
+      "type": "{L : ℕ} → {h : Fin (L + 1) → ℕ} → (Fin L → ENNReal) → Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ → ENNReal",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) =>\n  Filter.liminf\n    (fun (δ : ℝ) =>\n      Filter.liminf\n        (fun (ε : ℝ) =>\n          SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime p M ε δ /\n            ENNReal.ofReal (SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit p M))\n        (nhdsWithin 0 (Set.Ioi 0)))\n    (nhdsWithin 0 (Set.Ioi 0))"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    {r : ℕ} →\n      (Fin L → ENNReal) →\n        ℝ →\n          (Fin r → ℝ) →\n            ((j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} {r : ℕ} (p : Fin L → ENNReal) (θ : ℝ) (s : Fin r → ℝ)\n    (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.diagLayers Q fun (l : Fin L) (i : Fin r) =>\n    if ↑i + 1 = r then 0 else (s i / θ) ^ (2 * (p l)⁻¹.toReal)",
+      "value_typed": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} {r : ℕ} (p : Fin L → ENNReal) (θ : ℝ) (s : Fin r → ℝ)\n    (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ) =>\n  SteepestDescentDeepLinearNetworksAttainsSpeed.diagLayers Q fun (l : Fin L) (i : Fin r) =>\n    if (↑i : ℕ) + 1 = r then 0 else (s i / θ) ^ (2 * (p l)⁻¹.toReal)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.sval.eq_1",
+          "statement": "∀ {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i : ℕ), SteepestDescentDeepLinearNetworksAttainsSpeed.sval A i = (((Matrix.toEuclideanLin : Matrix (Fin m) (Fin n) ℝ → EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) A).singularValues : ℕ → ℝ) i"
+        }
+      ],
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.sval",
+      "type": "{m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → ℕ → ℝ",
+      "value": "fun {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i : ℕ) => (Matrix.toEuclideanLin A).singularValues i",
+      "value_typed": "fun {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) (i : ℕ) =>\n  (((Matrix.toEuclideanLin : Matrix (Fin m) (Fin n) ℝ → EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n          A).singularValues :\n      ℕ → ℝ)\n    i"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold",
+      "type": "{m n : ℕ} → Matrix (Fin m) (Fin n) ℝ → ℝ",
+      "value": "fun {m n : ℕ} (M : Matrix (Fin m) (Fin n) ℝ) =>\n  √(SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2 M ^ 2 -\n      SteepestDescentDeepLinearNetworksAttainsSpeed.sval M (M.rank - 1) ^ 2)"
+    },
+    {
+      "kind": "def",
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.velocity",
+      "type": "{L : ℕ} →\n  {h : Fin (L + 1) → ℕ} →\n    (ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) →\n      ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h",
+      "value": "fun {L : ℕ} {h : Fin (L + 1) → ℕ} (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) (t : ℝ) (l : Fin L)\n    (i : Fin (h l.succ)) (j : Fin (h l.castSucc)) =>\n  deriv (fun (τ : ℝ) => W τ l i j) t"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.align",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.lineDist",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.schatten",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.schatten",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_not_unique",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speedRatio",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit",
+      "details": [
+        "Inv.inv",
+        "Inv.inv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_attained",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_attained",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_classification",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_ratio_is_limit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.stalling_solution",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.straight_line_uniform",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_is_optimal",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at ENNReal",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_is_optimal",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "SteepestDescentDeepLinearNetworksAttainsSpeed.velocity",
+      "details": [
+        "deriv"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.loss_derivative",
+      "statement": "∀ {L : ℕ} {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (W : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) (l : Fin L) (X : Fin (h l.succ) → Fin (h l.castSucc) → ℝ), HasDerivAt (fun (τ : ℝ) => SteepestDescentDeepLinearNetworksAttainsSpeed.loss M (Function.update W l (W l + τ • X))) (-SteepestDescentDeepLinearNetworksAttainsSpeed.layerPairing (M - SteepestDescentDeepLinearNetworksAttainsSpeed.net W) W l X) 0",
+      "statement_sha256": "8b6c6e1b004651abf00b92f028f84bcbe9fbfa1283bc2381ab651d2dd72c63d0"
+    },
+    {
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_exist",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → ∀ (W₀ : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), ∃ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M W ∧ W 0 = W₀",
+      "statement_sha256": "e74054ffc569c2f9825b4f462bcbaf495912fbf05034c960b2218f4794b278f9"
+    },
+    {
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.solutions_not_unique",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → M.rank ≤ h k) → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p = 1 / 2 → (SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M fun (x : ℝ) => 0) ∧ ∃ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M W ∧ W 0 = 0 ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.net (W (SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit p M)) = M",
+      "statement_sha256": "d54ff58936df6b11316c541353398287498e2c30f87e3fb724138cccb68e8ffe"
+    },
+    {
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → M.rank ≤ h k) → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → (∀ (ε : ℝ) (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath W → SteepestDescentDeepLinearNetworksAttainsSpeed.HasUnitSpeed p W → (∀ (l : Fin L), SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l) (Matrix.of (W 0 l)) ≤ ε) → ∀ (t : ℝ), 0 ≤ t → SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p)⁻¹ (SteepestDescentDeepLinearNetworksAttainsSpeed.net (W t)) ≤ (ε + t) ^ L) ∧ ∀ ε ∈ Set.Icc 0 (SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit p M), IsLeast {T : ℝ | 0 ≤ T ∧ ∃ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath W ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.HasUnitSpeed p W ∧ (∀ (l : Fin L), SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l) (Matrix.of (W 0 l)) ≤ ε) ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.net (W T) = M} (SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit p M - ε)",
+      "statement_sha256": "80413dc31a7405a15df52e26ef095344139fe31f1bf2eef854e995d190b4e3ec",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → M.rank ≤ h k) → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → (∀ (ε : ℝ) (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath W → SteepestDescentDeepLinearNetworksAttainsSpeed.HasUnitSpeed p W → (∀ (l : Fin L), SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l) ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W 0 l)) ≤ ε) → ∀ (t : ℝ), 0 ≤ t → SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p)⁻¹ (SteepestDescentDeepLinearNetworksAttainsSpeed.net (W t)) ≤ (ε + t) ^ L) ∧ ∀ ε ∈ Set.Icc 0 (SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit p M), IsLeast {T : ℝ | 0 ≤ T ∧ ∃ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.IsPath W ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.HasUnitSpeed p W ∧ (∀ (l : Fin L), SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l) ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (W 0 l)) ≤ ε) ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.net (W T) = M} (SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit p M - ε)"
+    },
+    {
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_attained",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → M.rank ≤ h k) → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → (SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p = 1 / 2 ∨ (∀ (i j : ℕ), SteepestDescentDeepLinearNetworksAttainsSpeed.sval M i ≠ 0 → SteepestDescentDeepLinearNetworksAttainsSpeed.sval M j ≠ 0 → SteepestDescentDeepLinearNetworksAttainsSpeed.sval M i = SteepestDescentDeepLinearNetworksAttainsSpeed.sval M j) ∨ ∀ (l : Fin L), p l = ⊤) → ∀ (ε : ℝ), 0 ≤ ε → ε ^ L < SteepestDescentDeepLinearNetworksAttainsSpeed.sval M (M.rank - 1) → ∃ (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h) (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart p Wbar ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M W ∧ W 0 = ε • Wbar ∧ 0 ≤ SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit p M - ε ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.net (W (SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit p M - ε)) = M",
+      "statement_sha256": "9ff6cec446517ef5b9f07667ebc199e5ad550d0a4ffce9b6bd9a0356b4ecaedd"
+    },
+    {
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_limit_classification",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → M.rank ≤ h k) → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → 1 ≤ SteepestDescentDeepLinearNetworksAttainsSpeed.speedRatio p M ∧ (SteepestDescentDeepLinearNetworksAttainsSpeed.speedRatio p M = 1 ↔ SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p = 1 / 2 ∨ (∀ (i j : ℕ), SteepestDescentDeepLinearNetworksAttainsSpeed.sval M i ≠ 0 → SteepestDescentDeepLinearNetworksAttainsSpeed.sval M j ≠ 0 → SteepestDescentDeepLinearNetworksAttainsSpeed.sval M i = SteepestDescentDeepLinearNetworksAttainsSpeed.sval M j) ∨ ∀ (l : Fin L), p l = ⊤) ∧ (SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p = 1 / 2 → (∀ (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart p Wbar → SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M < SteepestDescentDeepLinearNetworksAttainsSpeed.align p M Wbar → SteepestDescentDeepLinearNetworksAttainsSpeed.FollowsLine p M Wbar) ∧ ∃ (O : Set (SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h)), IsOpen O ∧ O.Nonempty ∧ ∀ Wbar ∈ O, SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart p Wbar ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M < SteepestDescentDeepLinearNetworksAttainsSpeed.align p M Wbar)",
+      "statement_sha256": "1604e43d51b48675f039e73194c7076d828dd5ac68ba5e7ab63baf9f7d519877"
+    },
+    {
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.speed_ratio_is_limit",
+      "statement": "∀ {L : ℕ} {h : Fin (L + 1) → ℕ} (p : Fin L → ENNReal) (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), Filter.Tendsto (fun (δ : ℝ) => Filter.liminf (fun (ε : ℝ) => SteepestDescentDeepLinearNetworksAttainsSpeed.arrivalTime p M ε δ / ENNReal.ofReal (SteepestDescentDeepLinearNetworksAttainsSpeed.speedLimit p M)) (nhdsWithin 0 (Set.Ioi 0))) (nhdsWithin 0 (Set.Ioi 0)) (nhds (SteepestDescentDeepLinearNetworksAttainsSpeed.speedRatio p M))",
+      "statement_sha256": "496201523ada14c98e57d833ab1ac0baa866160184eb6beaaf793c2c9acab0dc"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.stalling_solution",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 2 ≤ r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SteepestDescentDeepLinearNetworksAttainsSpeed.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SteepestDescentDeepLinearNetworksAttainsSpeed.IsAlignedFrame U V Q → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p = 1 / 2 → (∀ (l : Fin L), SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l) (Matrix.of (SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart p (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) s Q l)) = 1) ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.align p M (SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart p (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) s Q) = SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ∧ ∀ ε ∈ Set.Ioo 0 (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / ↑L)), (SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M fun (t : ℝ) => min (ε + t) (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / ↑L)) • SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart p (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) s Q) ∧ ∀ (t : ℝ), 0 ≤ t → SteepestDescentDeepLinearNetworksAttainsSpeed.net (min (ε + t) (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / ↑L)) • SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart p (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) s Q) = (min (ε + t) (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / ↑L)) ^ L / SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) • ((U * Matrix.diagonal fun (i : Fin r) => if ↑i + 1 = r then 0 else s i) * V.transpose)",
+      "statement_sha256": "ad5170f0ccaad260c98c48036b5522695c7da81001ab99608e25651c955a7025",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} {r : ℕ}, 2 ≤ r → ∀ (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ) (U : Matrix (Fin (h (Fin.last L))) (Fin r) ℝ) (s : Fin r → ℝ) (V : Matrix (Fin (h 0)) (Fin r) ℝ), SteepestDescentDeepLinearNetworksAttainsSpeed.IsCompactSVD M U s V → ∀ (Q : (j : Fin (L + 1)) → Matrix (Fin (h j)) (Fin r) ℝ), SteepestDescentDeepLinearNetworksAttainsSpeed.IsAlignedFrame U V Q → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p = 1 / 2 → (∀ (l : Fin L), SteepestDescentDeepLinearNetworksAttainsSpeed.schatten (p l) ((Matrix.of : (Fin (h l.succ) → Fin (h l.castSucc) → ℝ) → Matrix (Fin (h l.succ)) (Fin (h l.castSucc)) ℝ) (SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart p (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) s Q l)) = 1) ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.align p M (SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart p (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) s Q) = SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ∧ ∀ ε ∈ Set.Ioo 0 (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / (↑L : ℝ))), (SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M fun (t : ℝ) => min (ε + t) (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / (↑L : ℝ))) • SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart p (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) s Q) ∧ ∀ (t : ℝ), 0 ≤ t → SteepestDescentDeepLinearNetworksAttainsSpeed.net (min (ε + t) (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / (↑L : ℝ))) • SteepestDescentDeepLinearNetworksAttainsSpeed.stallStart p (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) s Q) = (min (ε + t) (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / (↑L : ℝ))) ^ L / SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M) • ((U * Matrix.diagonal fun (i : Fin r) => if (↑i : ℕ) + 1 = r then 0 else s i) * V.transpose)"
+    },
+    {
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.straight_line_uniform",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), M ≠ 0 → (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → M.rank ≤ h k) → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p = 1 / 2 → ∀ (η : ℝ), 0 < η → ∀ γ > 0, ∃ ε₀ > 0, ∀ ε ∈ Set.Ioo 0 ε₀, ∀ (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart p Wbar → SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M + η ≤ SteepestDescentDeepLinearNetworksAttainsSpeed.align p M Wbar → ∀ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M W → W 0 = ε • Wbar → ∀ (t : ℝ), 0 ≤ t → SteepestDescentDeepLinearNetworksAttainsSpeed.lineDist M W t ≤ γ",
+      "statement_sha256": "a9fb715a6eb469a1224907aea83df36f5b167c52ee60aaba48c35732a0eae5a3"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "SteepestDescentDeepLinearNetworksAttainsSpeed.threshold_is_optimal",
+      "statement": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), 2 ≤ M.rank → (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → M.rank ≤ h k) → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p = 1 / 2 → ∃ (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart p Wbar ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.align p M Wbar = SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ∧ (∀ ε ∈ Set.Ioo 0 (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / ↑L)), ∃ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M W ∧ W 0 = ε • Wbar ∧ ∀ (t : ℝ), 0 ≤ t → SteepestDescentDeepLinearNetworksAttainsSpeed.sval M (M.rank - 1) ≤ SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2 (SteepestDescentDeepLinearNetworksAttainsSpeed.net (W t) - M)) ∧ ¬SteepestDescentDeepLinearNetworksAttainsSpeed.FollowsLine p M Wbar",
+      "statement_sha256": "d3bc6f64a5f02ace82c4af8f165c949a5f848c2d8735788336cedf29a338ebc1",
+      "statement_typed": "∀ {L : ℕ}, 2 ≤ L → ∀ {h : Fin (L + 1) → ℕ} (M : Matrix (Fin (h (Fin.last L))) (Fin (h 0)) ℝ), 2 ≤ M.rank → (∀ (k : Fin (L + 1)), k ≠ 0 → k ≠ Fin.last L → M.rank ≤ h k) → ∀ (p : Fin L → ENNReal), (∀ (l : Fin L), 1 < p l) → SteepestDescentDeepLinearNetworksAttainsSpeed.recipSum p = 1 / 2 → ∃ (Wbar : SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.UnitStart p Wbar ∧ SteepestDescentDeepLinearNetworksAttainsSpeed.align p M Wbar = SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ∧ (∀ ε ∈ Set.Ioo 0 (SteepestDescentDeepLinearNetworksAttainsSpeed.threshold M ^ (1 / (↑L : ℝ))), ∃ (W : ℝ → SteepestDescentDeepLinearNetworksAttainsSpeed.Layers h), SteepestDescentDeepLinearNetworksAttainsSpeed.Flow p M W ∧ W 0 = ε • Wbar ∧ ∀ (t : ℝ), 0 ≤ t → SteepestDescentDeepLinearNetworksAttainsSpeed.sval M (M.rank - 1) ≤ SteepestDescentDeepLinearNetworksAttainsSpeed.schatten 2 (SteepestDescentDeepLinearNetworksAttainsSpeed.net (W t) - M)) ∧ ¬SteepestDescentDeepLinearNetworksAttainsSpeed.FollowsLine p M Wbar"
+    }
+  ]
+}
