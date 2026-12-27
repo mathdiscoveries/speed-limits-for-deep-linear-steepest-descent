@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "step size does not matter",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sum one half stays below the limit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "the other two sums exceed it",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "ratiohalf": {
+      "auxiliary": false,
+      "key": "ratiohalf",
+      "note": "",
+      "ratio": null,
+      "raw": "0.9943499594693435",
+      "tex": "0.994",
+      "word": null
+    },
+    "ratiolarge": {
+      "auxiliary": false,
+      "key": "ratiolarge",
+      "note": "",
+      "ratio": null,
+      "raw": "1.0912969191504274",
+      "tex": "1.091",
+      "word": null
+    },
+    "ratiosmall": {
+      "auxiliary": false,
+      "key": "ratiosmall",
+      "note": "",
+      "ratio": null,
+      "raw": "1.0131432173049315",
+      "tex": "1.013",
+      "word": null
+    }
+  }
+}
