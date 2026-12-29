@@ -1,7 +1,5 @@
 # Proof
 
-> This package omits the external script described here.
-
 Notation is that of `target.md`. For p in (1,infinity], p* is the conjugate exponent (p* = 1 if p = infinity) and
 ||.||_{p*} is the dual norm. Write m = ||M||_F, n_l = ||W_l||_{p_l}, Q = prod_l n_l, a = <M,P(W)>, so J = a/Q
 when Q > 0. Along a solution ||dW_l/dt||_{p_l} <= 1, so
@@ -32,6 +30,25 @@ int_E <G_l, dW_l/dt> = int_E ||G_l||_{p_l*}. The left integrand is at most the r
 a.e. QED
 
 By a diagonal argument the same holds on [0,infinity) with locally uniform convergence.
+
+**Lemma 2a (existence).** For every c >= 0 and every tuple W^0, the inclusion (I_c) has a solution on [0,infinity)
+with W(0) = W^0. In particular the flow has a solution from every start.
+
+*Proof.* Write G_l(W) = A_l^T (M - cP(W)) B_l^T; it is a polynomial in the entries of W. For n >= 1 put t_k = k/n and
+define a continuous curve W^n with W^n(0) = W^0 step by step: on [t_k,t_{k+1}] the layer W^n_l is affine, and its constant
+velocity is a maximiser of <G_l(W^n(t_k)),X> over ||X||_{p_l} <= 1. A maximiser exists because the ball is compact. So W^n
+is defined on [0,infinity), ||dW^n_l/dt||_{p_l} <= 1 except at the times t_k, and ||W^n_l(t)||_{p_l} <= ||W^0_l||_{p_l} + t.
+For t in [t_k,t_{k+1}) let H^n_l(t) = G_l(W^n(t_k)) be the frozen gradient. By the choice of the velocity,
+
+(1.0) <H^n_l, dW^n_l/dt> = ||H^n_l||_{p_l*} for almost every t.
+
+Fix T' > 0. On [0,T'] all curves W^n stay in one compact set and are equi-Lipschitz, so, as in the proof of Lemma 2, a
+subsequence converges uniformly to a Lipschitz curve W with W(0) = W^0, the derivatives converge weakly* to dW/dt, and
+||dW_l/dt||_{p_l} <= 1 a.e. Every layer moves by at most 1/n in p_l-norm within a step, and G_l is uniformly continuous on
+the compact set, so H^n_l - G_l(W^n) -> 0 and hence H^n_l -> G_l(W), uniformly on [0,T']. Integrate (1.0) over an interval E
+and pass to the limit (strong times weak*): int_E <G_l(W), dW_l/dt> = int_E ||G_l(W)||_{p_l*}. The left integrand is at most
+the right one a.e., so they are equal a.e., and W solves (I_c) on [0,T']. A diagonal argument over T' = 1,2,... gives one
+curve that is a solution on [0,infinity). QED
 
 **Lemma 3 (product inequality and its equality case).** Let S > 0, q = 1/S. Then ||P(W)||_q <= prod_l ||W_l||_{p_l}.
 Suppose equality holds with P(W) != 0 of rank r. Put theta_i = (sigma_i(P)/||P||_q)^q for i <= r, so
@@ -229,7 +246,10 @@ The function g satisfies this with equality. So ((f-g)/t^L)' <= 0 a.e. on (0,T],
 ||M-P||_F <= m - t^L. But ||P||_F <= t^L, so ||M||_F <= ||M-P||_F + ||P||_F <= m, with equality throughout. Equality in the
 triangle inequality gives P = (t^L/m) M on (0,T]. At t = T, f = 0; as f' <= 0, f = 0 afterwards. This is (7.1).
 
-**Step 4 (uniform convergence).** Suppose (4) fails. Then there are gamma > 0, eps_n -> 0, starts Wbar^n with
+**Step 4 (uniform convergence).** In (4) the errors are elements of [0,infinity], and the supremum over an empty family is
+0. By (5.1) J(Wbar) <= m, and the tuple X of Section 3 is a start with J(X) = m. So, with Lemma 2a, the family of starts and
+solutions in (4) is nonempty if and only if eta <= m - theta_M; for larger eta the supremum is 0 for every eps, and there is
+nothing to prove. Suppose (4) fails. Then there are gamma > 0, eps_n -> 0, starts Wbar^n with
 J >= theta_M + eta, and solutions W^n with sup_{t>=0} ||P(W^n(t)) - min(1,t^L/m)M||_F >= gamma. Pass to the subsequence
 above. By (7.1) P(W^n) converges uniformly on [0,T] to min(1,t^L/m)M, so ||M - P(W^n(T))||_F -> 0. Along each solution
 ||M-P||_F is nonincreasing, so ||M - P(W^n(t))||_F <= ||M - P(W^n(T))||_F for t >= T. The supremum over t >= 0 tends
@@ -256,9 +276,12 @@ ray tX in every layer with finite exponent, and by (3.2) a straight ray solves t
 for all i, j. The freedom that might have produced a counterexample does not help: zero starts, arbitrary velocities where
 G_l = 0, and non-unique solutions in layers with p_l = infinity are all covered by Lemma 2 and Section 4.
 
-The external script checks (3.2) and the comparison identity symbolically. It tests in floating point the explicit solutions, Lemma 3
+`verify.py` checks (3.2) and the comparison identity symbolically. It tests in floating point the explicit solutions, Lemma 3
 (inequality), Lemma 4 on tuples built from mode subsets, (6.1) and the inequality of Step 3 on random data, and it
-integrates the flow from unaligned, unbalanced starts. It also searches balanced aligned two-mode starts for singular values
+integrates the flow from unaligned, unbalanced starts. From random starts it also follows the flow (I_0), with every layer
+rescaled to norm 1 after each step, and compares the final J with the values ||M Pi||_F of Lemma 4. Lemma 3 (inequality),
+(6.1) and the inequality of Step 3 are the only inequalities it samples on random data. It does not test the lower bound for J'
+in Lemma 5 or the bounds of Lemma 6; these rest on their proofs alone. It also searches balanced aligned two-mode starts for singular values
 (2,1). The best hitting time divided by T_* (delta = 0.002) was about 0.999 for p = (4,4), 1.018 for (8,8), 1.053 for (3,3),
 1.265 for (2,2) and 1.396 for (2,2,2). These numbers illustrate the theorem; the proof does not use them, and they are not
 computed values of R. For fixed eps and delta, tau(eps,delta) is the infimum over all starts and all solutions. R is the

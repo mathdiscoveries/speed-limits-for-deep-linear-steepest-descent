@@ -49,6 +49,7 @@ Put theta_M = (||M||_F^2 - s_r^2)^{1/2}.
 4. (Uniformity.) Let S = 1/2 and eta > 0. The convergence in 3 is uniform over all starts with
    J(Wbar) >= theta_M + eta and all solutions from them:
    sup over such Wbar and W^eps of sup_{t>=0} ||P^eps(t) - min(1, t^L/||M||_F) M||_F tends to 0 as eps -> 0.
+   Suprema of errors are taken in [0,infinity], so the supremum over an empty family is 0.
    No lower bound on the layer norms ||Wbar_l||_{p_l} > 0, or on their ratios, is assumed.
 
 5. (The threshold is optimal.) Let S = 1/2 and r >= 2. There is a start Wbar with J(Wbar) = theta_M exactly
