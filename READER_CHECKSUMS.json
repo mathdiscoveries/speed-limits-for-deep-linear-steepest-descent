@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "1d6a4983095d9c4864917dcda802f3b55ad1ccb628f2b783277fd5da7e8bec36",
+      "source_lines": 129,
+      "reader_sha256": "b67b6a19c9c07f60ef2cf7b02cbccf96b347c96f97607b34d5fe82ee85a97930",
+      "reader_lines": 174,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "CITATION.cff",
       "source_sha256": "341bee0142570cf6373e96716a6017d5de373de15dadfcaa65f7f8bb80682e6c",
       "source_lines": 10,
@@ -12,11 +20,11 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "992484b049ec3be3401f9586c786bda316b4fec74fae9fb5b5a5616f74832b18",
+      "source_sha256": "6ff17e3627d34b70cde62bc90c2f1c0855b3796e7f310d1358d033ebd1a65e6f",
       "source_lines": 94,
-      "reader_sha256": "23690d9d3c8e29d1b908a7e005878df4a916db5faf606848790a9895c9a0339e",
+      "reader_sha256": "331060dac48a2a428ebaec51a4212acc8070ae0819519131ecfeac4406d709d3",
       "reader_lines": 96,
-      "summary": "standalone reader metadata export; reader checksum note added"
+      "summary": "reader checksum note added"
     },
     {
       "path": "SteepestDescentDeepLinearNetworksAttainsSpeed/Defs.lean",
@@ -203,7 +211,7 @@
     },
     {
       "path": "SteepestDescentDeepLinearNetworksAttainsSpeed/receipt.json",
-      "source_sha256": "3711947b636bb28f3fa2b0ff7e21c0ee03255e0f01f757ab52e64eab5a354cc1",
+      "source_sha256": "eb3685f7a689ebc0237ffa717f6506e40159f01e5c8e2e937ffbb8922581d34f",
       "source_lines": 5147,
       "reader_sha256": "a7777816cea895b96c7595feda56e0000afd70c3a5f9cb1079fbf6c73f60be92",
       "reader_lines": 4691,
