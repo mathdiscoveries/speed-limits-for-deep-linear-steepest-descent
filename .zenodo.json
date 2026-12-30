@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "When steepest descent on deep linear networks attains its speed limit: a complete classification",
+  "title": "Speed limits for deep linear steepest descent",
   "description": "Train a product W_L...W_1 of L >= 2 real matrices to match a nonzero real matrix M by steepest descent on the square loss in continuous time. Layer l moves with speed at most one in the Schatten norm with its own exponent p_l, 1 < p_l <= infinity. All hidden widths are at least the rank of M. Starts are eps times weights with all layer norms at most one, eps -> 0. This Lean 4 package proves that the best starts attain the fastest conceivable time in the limit exactly when the reciprocals 1/p_l sum to 1/2, or every p_l is infinite, or all nonzero singular values of M are equal. At sum 1/2 the product follows the straight line to M from every start whose alignment with M exceeds an explicit threshold. They contain a nonempty open set. If M has rank at least 2, some start exactly at the threshold does not follow the line. No cited result is assumed. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/speed-limits-for-deep-linear-steepest-descent",
   "upload_type": "software",
   "access_right": "open",

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "When steepest descent on deep linear networks attains its speed limit: a complete classification"
+title: "Speed limits for deep linear steepest descent"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

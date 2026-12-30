@@ -1,4 +1,4 @@
-# When steepest descent on deep linear networks attains its speed limit: a complete classification (`SteepestDescentDeepLinearNetworksAttainsSpeed`)
+# Speed limits for deep linear steepest descent
 
 Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) formalization of an exact criterion: when does steepest descent on a deep linear network, with its own Schatten norm for every layer, reach the target as fast as any path of the same speed can?
 
